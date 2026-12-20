@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --kahoot-purple: #46178f;
+  --kahoot-deep: #2b0b63;
+  --kahoot-ink: #1b0740;
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top, #6b2bd6 0%, var(--kahoot-purple) 42%, var(--kahoot-deep) 100%);
+  color: white;
+  font-family: var(--font-nunito), "Nunito", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.kahoot-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.pin-digit {
+  letter-spacing: 0.18em;
+}
+
+.leaderboard-row {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaderboard-row {
+    transition: none !important;
+    transform: none !important;
+  }
+}

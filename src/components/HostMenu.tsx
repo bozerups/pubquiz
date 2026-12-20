@@ -1,0 +1,105 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { isMuted, setMuted, unlockAudio } from "@/lib/sounds";
+
+type HostMenuProps = {
+  autoAdvance?: boolean;
+  canToggleAutoAdvance?: boolean;
+  onToggleAutoAdvance?: (enabled: boolean) => void;
+  onRestartGame?: () => void;
+  onNewLobby?: () => void;
+};
+
+export function HostMenu({
+  autoAdvance = false,
+  canToggleAutoAdvance = false,
+  onToggleAutoAdvance,
+  onRestartGame,
+  onNewLobby,
+}: HostMenuProps) {
+  const [open, setOpen] = useState(false);
+  const [muted, setMutedState] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onPointerDown(event: PointerEvent) {
+      if (!menuRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, []);
+
+  return (
+    <div ref={menuRef} className="relative">
+      <button
+        type="button"
+        aria-label="Menu"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"
+      >
+        <span className="flex flex-col gap-1.5">
+          <span className="block h-0.5 w-5 rounded-full bg-white" />
+          <span className="block h-0.5 w-5 rounded-full bg-white" />
+          <span className="block h-0.5 w-5 rounded-full bg-white" />
+        </span>
+      </button>
+
+      {open ? (
+        <div className="absolute right-0 z-20 mt-2 w-64 rounded-2xl bg-white p-2 text-[#46178f] shadow-xl">
+          <button
+            type="button"
+            className="flex w-full rounded-xl px-3 py-3 text-left font-black hover:bg-[#46178f]/10"
+            onClick={async () => {
+              await unlockAudio();
+              const next = !isMuted();
+              setMuted(next);
+              setMutedState(next);
+            }}
+          >
+            {muted ? "Geluid aanzetten" : "Geluid uitzetten"}
+          </button>
+
+          {canToggleAutoAdvance ? (
+            <button
+              type="button"
+              className="flex w-full rounded-xl px-3 py-3 text-left font-black hover:bg-[#46178f]/10"
+              onClick={() => onToggleAutoAdvance?.(!autoAdvance)}
+            >
+              {autoAdvance ? "Automatisch doorgaan uit" : "Automatisch doorgaan aan"}
+            </button>
+          ) : null}
+
+          {onRestartGame ? (
+            <button
+              type="button"
+              className="flex w-full rounded-xl px-3 py-3 text-left font-black hover:bg-[#46178f]/10"
+              onClick={() => {
+                setOpen(false);
+                onRestartGame();
+              }}
+            >
+              Spel opnieuw opstarten
+            </button>
+          ) : null}
+
+          {onNewLobby ? (
+            <button
+              type="button"
+              className="flex w-full rounded-xl px-3 py-3 text-left font-black hover:bg-[#46178f]/10"
+              onClick={() => {
+                setOpen(false);
+                onNewLobby();
+              }}
+            >
+              Nieuwe lobby
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
