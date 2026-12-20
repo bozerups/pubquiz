@@ -6,6 +6,8 @@ import { AnswerShape } from "@/components/AnswerShape";
 import { AvatarPicker } from "@/components/AvatarPicker";
 import { LeaderboardList } from "@/components/LeaderboardList";
 import { MuteButton } from "@/components/MuteButton";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { useTheme } from "@/components/ThemeProvider";
 import { joinGame, markReady, setAvatar, submitAnswer, subscribeToGame } from "@/lib/client";
 import { DEFAULT_AVATAR, isAvatarId, type AvatarId } from "@/lib/avatars";
 import { sounds, unlockAudio } from "@/lib/sounds";
@@ -21,6 +23,7 @@ export function PlayApp({ pin }: { pin: string }) {
   const [error, setError] = useState("");
   const [joining, setJoining] = useState(false);
   const [now, setNow] = useState(0);
+  const { setTheme } = useTheme();
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -62,6 +65,10 @@ export function PlayApp({ pin }: { pin: string }) {
     const timer = setInterval(() => setNow(Date.now()), 200);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (state?.theme) setTheme(state.theme);
+  }, [setTheme, state?.theme]);
 
   useEffect(() => {
     if (state?.phase === "question") sounds.tick();
@@ -150,9 +157,12 @@ export function PlayApp({ pin }: { pin: string }) {
   if (!playerId || !state) {
     return (
       <main className="mx-auto flex min-h-full w-full max-w-md flex-1 flex-col justify-center px-6 py-10">
-        <div className="mb-6 flex items-center justify-between">
-          <p className="text-2xl font-black">Pincode {pin}</p>
-          <MuteButton />
+        <div className="mb-6 flex items-center justify-between gap-2">
+          <p className="display text-2xl font-black">Pincode {pin}</p>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <MuteButton />
+          </div>
         </div>
         <form onSubmit={onJoin} className="kahoot-card space-y-4 rounded-3xl p-6">
           <h1 className="text-3xl font-black">Kies je naam</h1>
@@ -160,15 +170,15 @@ export function PlayApp({ pin }: { pin: string }) {
             value={name}
             onChange={(event) => setName(event.target.value.slice(0, 16))}
             placeholder="Bijvoorbeeld Sam"
-            className="h-14 w-full rounded-2xl bg-white px-4 text-xl font-black text-[#46178f] outline-none"
+            className="field h-14 w-full rounded-2xl px-4 text-xl font-black outline-none"
           />
           <AvatarPicker value={avatar} onChange={setAvatarChoice} />
-          {error ? <p className="font-bold text-yellow-200">{error}</p> : null}
+          {error ? <p className="warn font-bold">{error}</p> : null}
           <button
             type="button"
             onClick={() => void joinLobby()}
             disabled={joining}
-            className="h-14 w-full rounded-2xl bg-[#26890c] text-lg font-black disabled:opacity-60"
+            className="btn-go h-14 w-full rounded-2xl text-lg font-black disabled:opacity-60"
           >
             {joining ? "Bezig..." : "Join lobby"}
           </button>
@@ -183,20 +193,20 @@ export function PlayApp({ pin }: { pin: string }) {
         <div className="flex items-center gap-3">
           <AnimalAvatar id={state.you?.avatar} className="h-12 w-12" />
           <div>
-            <p className="text-sm font-bold text-white/70">{state.you?.name}</p>
+            <p className="faint text-sm font-bold">{state.you?.name}</p>
             <p className="text-xl font-black">{state.you?.score ?? 0} punten</p>
           </div>
         </div>
         <MuteButton />
       </header>
-      {error ? <p className="mb-3 font-bold text-yellow-200">{error}</p> : null}
+      {error ? <p className="warn mb-3 font-bold">{error}</p> : null}
 
       {state.phase === "lobby" ? (
         <section className="kahoot-card flex flex-1 flex-col rounded-3xl p-6">
           <div className="mb-5 text-center">
             <AnimalAvatar id={state.you?.avatar} className="mx-auto mb-3 h-24 w-24" />
             <h1 className="mb-2 text-4xl font-black">Je zit in de lobby</h1>
-            <p className="text-lg text-white/80">Wacht tot de host de quiz start.</p>
+            <p className="muted text-lg">Wacht tot de host de quiz start.</p>
           </div>
           <AvatarPicker
             value={isAvatarId(state.you?.avatar ?? "") ? (state.you!.avatar as AvatarId) : avatar}
@@ -211,13 +221,13 @@ export function PlayApp({ pin }: { pin: string }) {
             <div className="kahoot-card rounded-3xl p-8 text-center">
               <AnimalAvatar id={state.you?.avatar} className="mx-auto mb-4 h-20 w-20" />
               <h1 className="text-4xl font-black">Je bent klaar</h1>
-              <p className="mt-3 text-lg text-white/80">Wachten op de anderen...</p>
+              <p className="muted mt-3 text-lg">Wachten op de anderen...</p>
             </div>
           ) : (
             <button
               type="button"
               onClick={onReady}
-              className="h-40 w-full rounded-3xl bg-[#26890c] text-4xl font-black"
+              className="btn-go h-40 w-full rounded-3xl text-4xl font-black"
             >
               Ik ben klaar!
             </button>
@@ -227,7 +237,7 @@ export function PlayApp({ pin }: { pin: string }) {
 
       {state.phase === "countdown" ? (
         <section className="flex flex-1 items-center justify-center">
-          <p className="text-6xl font-black">{countdownPhrase(state.question?.index ?? 0)}</p>
+          <p className="display text-6xl font-black">{countdownPhrase(state.question?.index ?? 0)}</p>
         </section>
       ) : null}
 
@@ -237,7 +247,7 @@ export function PlayApp({ pin }: { pin: string }) {
             <p className="font-bold">
               Vraag {state.question.index + 1}/{state.question.total}
             </p>
-            <p className="rounded-full bg-white px-3 py-1 font-black text-[#46178f]">{remaining}</p>
+            <p className="timer-pill rounded-full px-3 py-1 font-black">{remaining}</p>
           </div>
           <p className="mb-4 text-lg font-bold">{state.question.question}</p>
           {state.you?.answered ? (
@@ -252,9 +262,9 @@ export function PlayApp({ pin }: { pin: string }) {
                   <button
                     key={answer.id}
                     type="button"
+                    data-answer={index}
                     onClick={() => onAnswer(answer.id)}
-                    className="flex min-h-32 flex-col items-center justify-center gap-3 rounded-2xl p-4 text-lg font-black"
-                    style={{ background: style.bg }}
+                    className="answer-tile flex min-h-32 flex-col items-center justify-center gap-3 rounded-2xl p-4 text-lg font-black"
                   >
                     <AnswerShape shape={style.shape} />
                     {answer.text}
@@ -269,7 +279,7 @@ export function PlayApp({ pin }: { pin: string }) {
       {state.phase === "reveal" ? (
         <section className="kahoot-card flex flex-1 flex-col items-center justify-center rounded-3xl p-8 text-center">
           <h1 className="text-4xl font-black">{answeredPhrase(state.question?.index ?? 0)}</h1>
-          <p className="mt-3 text-lg text-white/80">{waitingPhrase(state.question?.index ?? 0)}</p>
+          <p className="muted mt-3 text-lg">{waitingPhrase(state.question?.index ?? 0)}</p>
         </section>
       ) : null}
 
@@ -277,7 +287,7 @@ export function PlayApp({ pin }: { pin: string }) {
         <section className="kahoot-card flex flex-1 flex-col rounded-3xl p-6">
           {state.phase === "leaderboard" ? (
             <div
-              className={`mb-5 rounded-2xl px-4 py-4 text-center ${state.you?.lastCorrect ? "bg-[#26890c]" : "bg-[#e21b3c]"}`}
+              className={`mb-5 rounded-2xl px-4 py-4 text-center ${state.you?.lastCorrect ? "ok-fill" : "bad-fill"}`}
             >
               <p className="text-3xl font-black">{state.you?.lastCorrect ? "Goed!" : "Helaas"}</p>
               <p className="mt-1 text-xl font-black">+{state.you?.lastPoints ?? 0}</p>
@@ -288,7 +298,7 @@ export function PlayApp({ pin }: { pin: string }) {
               {state.phase === "finished" ? "Eindstand" : "Tussenstand"}
             </h1>
             {state.phase === "leaderboard" && state.autoAdvance ? (
-              <p className="rounded-full bg-white px-3 py-1 font-black text-[#46178f]">
+              <p className="timer-pill rounded-full px-3 py-1 font-black">
                 {leaderboardRemaining}
               </p>
             ) : null}

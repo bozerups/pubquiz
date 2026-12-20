@@ -7,11 +7,13 @@ import { HostMenu } from "@/components/HostMenu";
 import { HostTimeline } from "@/components/HostTimeline";
 import { KickAvatar } from "@/components/KickAvatar";
 import { LeaderboardList } from "@/components/LeaderboardList";
+import { useTheme } from "@/components/ThemeProvider";
 import { createGame, fetchNetwork, hostAction, subscribeToGame } from "@/lib/client";
 import { startLoungeMusic, stopLoungeMusic } from "@/lib/music";
 import { parseQuiz, parseQuizJson } from "@/lib/quiz";
 import { sounds, unlockAudio } from "@/lib/sounds";
 import { countdownPhrase } from "@/lib/phrases";
+import { nextTheme } from "@/lib/theme";
 import { ANSWER_STYLES, type PublicGameState, type Quiz } from "@/lib/types";
 
 const HOST_KEY = "pubquiz-host";
@@ -27,6 +29,7 @@ export function HostApp() {
   const [qr, setQr] = useState("");
   const [joinUrl, setJoinUrl] = useState("");
   const [now, setNow] = useState(0);
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     fetch("/quizzes/quiz-2026.json")
@@ -59,20 +62,27 @@ export function HostApp() {
   }, []);
 
   useEffect(() => {
+    if (state?.theme) setTheme(state.theme);
+  }, [setTheme, state?.theme]);
+
+  useEffect(() => {
     if (!session) return;
+    const styles = getComputedStyle(document.documentElement);
+    const dark = styles.getPropertyValue("--qr-dark").trim() || "#1b0740";
+    const light = styles.getPropertyValue("--qr-light").trim() || "#ffffff";
     fetchNetwork()
       .then(async ({ addresses, port }) => {
         const host = addresses[0] ?? window.location.hostname;
         const url = `http://${host}:${port}/play/${session.pin}`;
         setJoinUrl(url);
-        setQr(await QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#1b0740", light: "#ffffff" } }));
+        setQr(await QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark, light } }));
       })
       .catch(() => {
         const url = `${window.location.origin}/play/${session.pin}`;
         setJoinUrl(url);
-        QRCode.toDataURL(url, { margin: 1, width: 360 }).then(setQr);
+        QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark, light } }).then(setQr);
       });
-  }, [session]);
+  }, [session, theme]);
 
   useEffect(() => {
     if (state?.phase === "countdown") sounds.go();
@@ -124,7 +134,7 @@ export function HostApp() {
     setError("");
     try {
       await startLoungeMusic();
-      const created = await createGame(quiz);
+      const created = await createGame(quiz, theme);
       const next = { pin: created.pin, hostToken: created.hostToken };
       sessionStorage.setItem(HOST_KEY, JSON.stringify(next));
       setSession(next);
@@ -146,14 +156,20 @@ export function HostApp() {
     }
   }
 
-  async function act(action: string, autoAdvance?: boolean, playerId?: string) {
+  async function act(action: string, autoAdvance?: boolean, playerId?: string, next?: string) {
     if (!session) return;
     await unlockAudio();
     try {
-      setState(await hostAction(session.pin, session.hostToken, action, autoAdvance, playerId));
+      setState(await hostAction(session.pin, session.hostToken, action, autoAdvance, playerId, next));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Actie mislukt");
     }
+  }
+
+  function toggleTheme() {
+    const upcoming = nextTheme(theme);
+    setTheme(upcoming);
+    if (session) void act("theme", undefined, undefined, upcoming);
   }
 
   function kick(playerId: string, name: string) {
@@ -185,7 +201,7 @@ export function HostApp() {
         type="checkbox"
         checked={Boolean(state?.autoAdvance)}
         onChange={(event) => act("autoAdvance", event.target.checked)}
-        className="h-5 w-5 accent-[#26890c]"
+        className="h-5 w-5 accent-[var(--ok)]"
       />
       Automatisch doorgaan
     </label>
@@ -195,25 +211,25 @@ export function HostApp() {
     return (
       <main className="mx-auto flex min-h-full w-full max-w-3xl flex-1 flex-col px-6 py-8">
         <header className="mb-8 flex items-center justify-between">
-          <p className="text-3xl font-black">Host</p>
-          <HostMenu />
+          <p className="display text-3xl font-black">Host</p>
+          <HostMenu onToggleTheme={toggleTheme} />
         </header>
         <div className="kahoot-card rounded-3xl p-6">
           <h1 className="mb-2 text-3xl font-black">{quiz?.title ?? "Quiz laden..."}</h1>
-          <p className="mb-6 text-white/80">
+          <p className="muted mb-6">
             {quiz ? `${quiz.questions.length} vragen · standaard uit JSON` : "Even geduld"}
           </p>
-          <label className="mb-4 block rounded-2xl bg-white/10 p-4 font-bold">
+          <label className="chip-soft mb-4 block rounded-2xl p-4 font-bold">
             Andere JSON laden
             <input type="file" accept="application/json,.json" onChange={onFile} className="mt-2 block w-full" />
           </label>
-          {quizError ? <p className="mb-4 font-bold text-yellow-200">{quizError}</p> : null}
-          {error ? <p className="mb-4 font-bold text-yellow-200">{error}</p> : null}
+          {quizError ? <p className="warn mb-4 font-bold">{quizError}</p> : null}
+          {error ? <p className="warn mb-4 font-bold">{error}</p> : null}
           <button
             type="button"
             onClick={startHosting}
             disabled={!quiz}
-            className="h-14 w-full rounded-2xl bg-white text-xl font-black text-[#46178f] disabled:opacity-50"
+            className="btn-primary h-14 w-full rounded-2xl text-xl font-black disabled:opacity-50"
           >
             Lobby openen
           </button>
@@ -227,19 +243,20 @@ export function HostApp() {
       <HostTimeline endsAt={timeline.endsAt} durationMs={timeline.durationMs} />
       <header className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm font-bold uppercase tracking-wide text-white/70">{state.quizTitle}</p>
-          <p className="text-3xl font-black">Pincode {state.pin}</p>
+          <p className="faint text-sm font-bold uppercase tracking-wide">{state.quizTitle}</p>
+          <p className="display text-3xl font-black">Pincode {state.pin}</p>
         </div>
         <HostMenu
           autoAdvance={state.autoAdvance}
           canToggleAutoAdvance={state.phase !== "lobby" && state.phase !== "finished"}
           onToggleAutoAdvance={(enabled) => act("autoAdvance", enabled)}
+          onToggleTheme={toggleTheme}
           onRestartGame={restartCurrentGame}
           onNewLobby={startNewLobby}
         />
       </header>
 
-      {error ? <p className="mb-4 font-bold text-yellow-200">{error}</p> : null}
+      {error ? <p className="warn mb-4 font-bold">{error}</p> : null}
 
       {state.phase === "lobby" ? (
         <section className="grid flex-1 items-start gap-6 lg:grid-cols-[340px_1fr]">
@@ -247,20 +264,20 @@ export function HostApp() {
             {qr ? (
               // QR is a generated data URL, so a plain img is the right fit here.
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={qr} alt="QR-code om te joinen" className="mx-auto rounded-2xl bg-white p-3" />
+              <img src={qr} alt="QR-code om te joinen" className="field mx-auto rounded-2xl p-3" />
             ) : null}
-            <p className="mt-4 text-sm font-bold text-white/70">Scan om mee te doen</p>
-            <p className="break-all text-sm text-white/80">{joinUrl}</p>
+            <p className="faint mt-4 text-sm font-bold">Scan om mee te doen</p>
+            <p className="muted break-all text-sm">{joinUrl}</p>
           </div>
           <div className="kahoot-card rounded-3xl p-6">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-2xl font-black">
+              <h2 className="display text-2xl font-black">
                 {state.playerCount} {state.playerCount === 1 ? "speler" : "spelers"}
               </h2>
               <button
                 type="button"
                 onClick={() => act("start")}
-                className="rounded-2xl bg-[#26890c] px-5 py-3 text-lg font-black"
+                className="btn-go rounded-2xl px-5 py-3 text-lg font-black"
               >
                 Start quiz
               </button>
@@ -269,7 +286,7 @@ export function HostApp() {
               {state.players.map((player) => (
                 <span
                   key={player.id}
-                  className="flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 font-black text-[#46178f]"
+                  className="chip flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 font-black"
                 >
                   <KickAvatar
                     avatar={player.avatar}
@@ -287,8 +304,8 @@ export function HostApp() {
 
       {state.phase === "ready" ? (
         <section className="kahoot-card flex flex-1 flex-col rounded-3xl p-8">
-          <h2 className="mb-2 text-4xl font-black">Iedereen klaar?</h2>
-          <p className="mb-6 text-xl text-white/80">
+          <h2 className="display mb-2 text-4xl font-black">Iedereen klaar?</h2>
+          <p className="muted mb-6 text-xl">
             {state.readyCount} van {state.playerCount}{" "}
             {state.playerCount === 1 ? "speler heeft" : "spelers hebben"} op klaar gedrukt.
           </p>
@@ -296,7 +313,7 @@ export function HostApp() {
             {state.players.map((player) => (
               <span
                 key={player.id}
-                className={`flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 font-black ${player.ready ? "bg-[#26890c]" : "bg-white/20"}`}
+                className={`flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 font-black ${player.ready ? "chip-ok" : "chip-soft"}`}
               >
                 <KickAvatar
                   avatar={player.avatar}
@@ -311,7 +328,7 @@ export function HostApp() {
           <button
             type="button"
             onClick={() => act("forceStart")}
-            className="mt-auto h-14 rounded-2xl bg-white text-xl font-black text-[#46178f]"
+            className="btn-primary mt-auto h-14 rounded-2xl text-xl font-black"
           >
             Toch starten
           </button>
@@ -320,17 +337,17 @@ export function HostApp() {
 
       {state.phase === "countdown" ? (
         <section className="flex flex-1 items-center justify-center">
-          <p className="text-8xl font-black">{countdownPhrase(state.question?.index ?? 0)}</p>
+          <p className="display text-8xl font-black">{countdownPhrase(state.question?.index ?? 0)}</p>
         </section>
       ) : null}
 
       {state.phase === "question" && state.question ? (
         <section className="flex flex-1 flex-col">
           <div className="mb-4 flex items-center justify-between">
-            <p className="font-bold text-white/80">
+            <p className="muted font-bold">
               {state.question.category} · vraag {state.question.index + 1}/{state.question.total}
             </p>
-            <p className="rounded-full bg-white px-4 py-1 text-2xl font-black text-[#46178f]">{remaining}</p>
+            <p className="timer-pill rounded-full px-4 py-1 text-2xl font-black">{remaining}</p>
           </div>
           <h2 className="mb-6 text-4xl font-black leading-tight">{state.question.question}</h2>
           <div className="grid flex-1 gap-4 md:grid-cols-2">
@@ -339,8 +356,8 @@ export function HostApp() {
               return (
                 <div
                   key={answer.id}
-                  className="flex items-center gap-4 rounded-2xl px-5 py-6 text-2xl font-black"
-                  style={{ background: style.bg }}
+                  data-answer={index}
+                  className="answer-tile flex items-center gap-4 rounded-2xl px-5 py-6 text-2xl font-black"
                 >
                   <AnswerShape shape={style.shape} />
                   {answer.text}
@@ -355,7 +372,7 @@ export function HostApp() {
             {state.players.map((player) => (
               <span
                 key={player.id}
-                className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-2 text-sm font-black ${player.answered ? "bg-[#26890c]" : "bg-white/15"}`}
+                className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-2 text-sm font-black ${player.answered ? "chip-ok" : "chip-soft"}`}
               >
                 <KickAvatar
                   avatar={player.avatar}
@@ -380,8 +397,8 @@ export function HostApp() {
               return (
                 <div
                   key={answer.id}
-                  className={`flex items-center gap-4 rounded-2xl px-5 py-4 text-2xl font-black ${answer.correct ? "ring-4 ring-white" : "opacity-50"}`}
-                  style={{ background: style.bg }}
+                  data-answer={index}
+                  className={`answer-tile flex items-center gap-4 rounded-2xl px-5 py-4 text-2xl font-black ${answer.correct ? "ring-4 ring-[var(--timer-bg)]" : "opacity-50"}`}
                 >
                   <AnswerShape shape={style.shape} />
                   {answer.text}
@@ -394,7 +411,7 @@ export function HostApp() {
               {state.players.map((player) => (
                 <span
                   key={player.id}
-                  className="flex items-center gap-2 rounded-full bg-white/15 py-1 pl-1 pr-2 text-sm font-black"
+                  className="chip-soft flex items-center gap-2 rounded-full py-1 pl-1 pr-2 text-sm font-black"
                 >
                   <KickAvatar
                     avatar={player.avatar}
@@ -409,7 +426,7 @@ export function HostApp() {
             <button
               type="button"
               onClick={() => act("leaderboard")}
-              className="h-14 w-full rounded-2xl bg-white text-xl font-black text-[#46178f]"
+              className="btn-primary h-14 w-full rounded-2xl text-xl font-black"
             >
               Tussenstand
             </button>
@@ -421,11 +438,11 @@ export function HostApp() {
       {state.phase === "leaderboard" || state.phase === "finished" ? (
         <section className="kahoot-card flex flex-1 flex-col rounded-3xl p-8">
           <div className="mb-6 flex items-center justify-between gap-4">
-            <h2 className="text-4xl font-black">
+            <h2 className="display text-4xl font-black">
               {state.phase === "finished" ? "Eindstand" : "Tussenstand"}
             </h2>
             {state.phase === "leaderboard" && state.autoAdvance ? (
-              <p className="rounded-full bg-white px-4 py-1 text-2xl font-black text-[#46178f]">
+              <p className="timer-pill rounded-full px-4 py-1 text-2xl font-black">
                 {leaderboardRemaining}
               </p>
             ) : null}
@@ -436,7 +453,7 @@ export function HostApp() {
             onKick={kick}
           />
           {state.phase === "leaderboard" && state.autoAdvance ? (
-            <p className="mt-6 font-bold text-white/80">
+            <p className="muted mt-6 font-bold">
               Volgende vraag over {leaderboardRemaining}{" "}
               {leaderboardRemaining === 1 ? "seconde" : "seconden"}
             </p>
@@ -445,7 +462,7 @@ export function HostApp() {
             <button
               type="button"
               onClick={() => act("next")}
-              className="mt-auto h-14 rounded-2xl bg-white text-xl font-black text-[#46178f]"
+              className="btn-primary mt-auto h-14 rounded-2xl text-xl font-black"
             >
               Volgende vraag
             </button>

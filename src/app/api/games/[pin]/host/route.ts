@@ -15,6 +15,7 @@ export async function POST(
         String(body.action ?? ""),
         typeof body.autoAdvance === "boolean" ? body.autoAdvance : undefined,
         body.playerId ? String(body.playerId) : undefined,
+        body.theme,
       ),
     );
   } catch (error) {

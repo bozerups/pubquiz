@@ -1,5 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { DEFAULT_AVATAR, parseAvatar, type AvatarId } from "./avatars";
+import { parseTheme, type ThemeId } from "./theme";
 import type {
   GamePhase,
   PublicGameState,
@@ -35,6 +36,7 @@ type Game = {
   questionStartedAt: number | null;
   countdownEndsAt: number | null;
   autoAdvance: boolean;
+  theme: ThemeId;
   leaderboardEndsAt: number | null;
   answers: Map<string, SubmittedAnswer>;
   listeners: Map<string, Listener>;
@@ -121,6 +123,7 @@ function snapshot(game: Game, viewer?: { role: "host" | "player"; playerId?: str
   return {
     pin: game.pin,
     phase: game.phase,
+    theme: parseTheme(game.theme),
     quizTitle: game.quiz.title,
     playerCount: game.players.size,
     readyCount: [...game.players.values()].filter((player) => player.ready).length,
@@ -298,7 +301,7 @@ function restartGame(game: Game) {
   emit(game);
 }
 
-export function createGame(quiz: Quiz) {
+export function createGame(quiz: Quiz, theme?: unknown) {
   const pin = makePin();
   const hostToken = randomBytes(16).toString("hex");
   const game: Game = {
@@ -311,6 +314,7 @@ export function createGame(quiz: Quiz) {
     questionStartedAt: null,
     countdownEndsAt: null,
     autoAdvance: false,
+    theme: parseTheme(theme),
     leaderboardEndsAt: null,
     answers: new Map(),
     listeners: new Map(),
@@ -436,6 +440,7 @@ export function hostAction(
   action: string,
   autoAdvance?: boolean,
   playerId?: string,
+  theme?: unknown,
 ) {
   const game = requireGame(pin);
   requireHost(game, hostToken);
@@ -485,6 +490,9 @@ export function hostAction(
     } else {
       emit(game);
     }
+  } else if (action === "theme") {
+    game.theme = parseTheme(theme);
+    emit(game);
   } else {
     throw new Error("Onbekende actie");
   }

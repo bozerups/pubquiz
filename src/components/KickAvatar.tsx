@@ -33,7 +33,7 @@ export function KickAvatar({ avatar, name, className = "h-10 w-10", onKick }: Ki
       className={`relative inline-flex shrink-0 items-center justify-center rounded-full ${className}`}
     >
       {hot ? (
-        <span className="flex h-full w-full items-center justify-center rounded-full bg-[#e21b3c]">
+        <span className="bad-fill flex h-full w-full items-center justify-center rounded-full">
           <TrashIcon />
         </span>
       ) : (

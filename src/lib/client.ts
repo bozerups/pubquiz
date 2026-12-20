@@ -8,11 +8,11 @@ async function parseResponse<T>(response: Response): Promise<T> {
   return data;
 }
 
-export async function createGame(quiz: Quiz) {
+export async function createGame(quiz: Quiz, theme?: string) {
   const response = await fetch("/api/games", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ quiz }),
+    body: JSON.stringify({ quiz, theme }),
   });
   return parseResponse<{ pin: string; hostToken: string; state: PublicGameState }>(response);
 }
@@ -59,11 +59,12 @@ export async function hostAction(
   action: string,
   autoAdvance?: boolean,
   playerId?: string,
+  theme?: string,
 ) {
   const response = await fetch(`/api/games/${pin}/host`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ hostToken, action, autoAdvance, playerId }),
+    body: JSON.stringify({ hostToken, action, autoAdvance, playerId, theme }),
   });
   return parseResponse<PublicGameState>(response);
 }

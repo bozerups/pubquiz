@@ -61,6 +61,7 @@ export type PublicPlayer = {
 export type PublicGameState = {
   pin: string;
   phase: GamePhase;
+  theme: "kahoot" | "seventies";
   quizTitle: string;
   playerCount: number;
   readyCount: number;

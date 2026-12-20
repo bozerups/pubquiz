@@ -9,7 +9,7 @@ export function MuteButton() {
   return (
     <button
       type="button"
-      className="rounded-full bg-white/15 px-3 py-1 text-sm font-bold text-white hover:bg-white/25"
+      className="chip-ghost"
       onClick={async () => {
         await unlockAudio();
         const next = !isMuted();

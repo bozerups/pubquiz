@@ -21,7 +21,7 @@ export function AvatarPicker({ value, onChange }: AvatarPickerProps) {
               aria-pressed={selected}
               onClick={() => onChange(avatar.id)}
               className={`flex flex-col items-center gap-1 rounded-2xl p-2 ${
-                selected ? "bg-white text-[#46178f] ring-4 ring-white" : "bg-white/10"
+                selected ? "chip ring-4 ring-[var(--timer-bg)]" : "chip-soft"
               }`}
             >
               <AnimalAvatar id={avatar.id} className="h-12 w-12" />

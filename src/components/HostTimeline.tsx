@@ -27,9 +27,9 @@ export function HostTimeline({ endsAt, durationMs }: HostTimelineProps) {
   const progress = Math.min(1, remaining / durationMs);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-30 h-3 bg-black/25">
+    <div className="timeline-track fixed inset-x-0 top-0 z-30 h-3">
       <div
-        className="h-full bg-white shadow-[0_0_16px_rgba(255,255,255,0.55)]"
+        className="timeline-fill h-full"
         style={{ width: `${progress * 100}%` }}
       />
     </div>

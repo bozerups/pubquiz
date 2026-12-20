@@ -108,7 +108,7 @@ export function LeaderboardList({ players, compact = false, youId, onKick }: Lea
           <li
             key={player.id}
             data-player-id={player.id}
-            className={`leaderboard-row flex items-center justify-between bg-white/10 font-black ${
+            className={`leaderboard-row flex items-center justify-between font-black ${
               compact ? "rounded-xl px-3 py-2" : "rounded-2xl px-4 py-3 text-xl"
             }`}
           >
@@ -126,8 +126,8 @@ export function LeaderboardList({ players, compact = false, youId, onKick }: Lea
               <span>
                 {player.rank}. {player.name}
               </span>
-              {climbed > 0 ? <span className="text-[#7CDB5A]">▲ {climbed}</span> : null}
-              {climbed < 0 ? <span className="text-[#ff8aa0]">▼ {Math.abs(climbed)}</span> : null}
+              {climbed > 0 ? <span className="climb">▲ {climbed}</span> : null}
+              {climbed < 0 ? <span className="drop">▼ {Math.abs(climbed)}</span> : null}
             </span>
             <span>{player.score}</span>
           </li>
