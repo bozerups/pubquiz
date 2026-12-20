@@ -40,11 +40,17 @@ function parseQuestion(raw: unknown, index: number, defaultTimeLimit: number): Q
   const timeLimit =
     typeof raw.timeLimit === "number" && raw.timeLimit > 0 ? raw.timeLimit : defaultTimeLimit;
 
+  const explanation =
+    typeof raw.explanation === "string" && raw.explanation.trim()
+      ? raw.explanation.trim()
+      : undefined;
+
   return {
     id: typeof raw.id === "string" && raw.id ? raw.id : `q${index + 1}`,
     category: typeof raw.category === "string" && raw.category.trim() ? raw.category.trim() : "Quiz",
     question: asString(raw.question, `vraag ${index + 1}`),
     timeLimit,
+    explanation,
     answers,
   };
 }

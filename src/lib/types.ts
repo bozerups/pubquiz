@@ -9,6 +9,7 @@ export type QuizQuestion = {
   category: string;
   question: string;
   timeLimit: number;
+  explanation?: string;
   answers: AnswerOption[];
 };
 
@@ -25,6 +26,7 @@ export type GamePhase =
   | "lobby"
   | "ready"
   | "countdown"
+  | "bonus"
   | "question"
   | "reveal"
   | "leaderboard"
@@ -43,6 +45,8 @@ export type PublicQuestion = {
   timeLimit: number;
   index: number;
   total: number;
+  explanation?: string;
+  bonus: boolean;
   answers: PublicAnswer[];
 };
 
@@ -72,6 +76,17 @@ export type PublicAward = {
   winners: PublicAwardWinner[];
 };
 
+export type ReactionValue = "up" | "down";
+
+export type PublicReaction = {
+  id: string;
+  playerId: string;
+  name: string;
+  avatar: string;
+  value: ReactionValue;
+  at: number;
+};
+
 export type PublicGameState = {
   pin: string;
   phase: GamePhase;
@@ -83,10 +98,12 @@ export type PublicGameState = {
   question: PublicQuestion | null;
   questionStartedAt: number | null;
   countdownEndsAt: number | null;
+  bonusEndsAt: number | null;
   autoAdvance: boolean;
   revealEndsAt: number | null;
   leaderboardEndsAt: number | null;
   awards: PublicAward[];
+  reactions: PublicReaction[];
   serverNow: number;
     you?: {
     id: string;
@@ -100,6 +117,7 @@ export type PublicGameState = {
     lastCorrect: boolean | null;
     lastPoints: number;
     rank: number;
+    reaction: ReactionValue | null;
   };
 };
 

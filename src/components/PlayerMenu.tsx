@@ -56,6 +56,7 @@ export function PlayerMenu({
   }, []);
 
   useEffect(() => {
+    if (!open) return;
     function onPointerDown(event: PointerEvent) {
       if (!menuRef.current?.contains(event.target as Node)) {
         setOpen(false);
@@ -65,7 +66,7 @@ export function PlayerMenu({
     }
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (!switchingPin) return;

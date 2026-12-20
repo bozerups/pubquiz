@@ -3,10 +3,13 @@
 import { useState } from "react";
 import { AnimalAvatar } from "@/components/AnimalAvatar";
 
+export type AvatarResult = "correct" | "wrong";
+
 type KickAvatarProps = {
   avatar?: string | null;
   name: string;
   className?: string;
+  result?: AvatarResult | null;
   onKick: () => void;
 };
 
@@ -18,26 +21,47 @@ function TrashIcon() {
   );
 }
 
-export function KickAvatar({ avatar, name, className = "h-10 w-10", onKick }: KickAvatarProps) {
+export function KickAvatar({
+  avatar,
+  name,
+  className = "h-10 w-10",
+  result = null,
+  onKick,
+}: KickAvatarProps) {
   const [hot, setHot] = useState(false);
+  const showResult = !hot && (result === "correct" || result === "wrong");
+  const resultLabel =
+    result === "correct" ? "antwoord juist" : result === "wrong" ? "antwoord onjuist" : null;
 
   return (
     <button
       type="button"
-      aria-label={`${name} kicken`}
+      aria-label={resultLabel ? `${name} kicken, ${resultLabel}` : `${name} kicken`}
       onClick={onKick}
       onMouseEnter={() => setHot(true)}
       onMouseLeave={() => setHot(false)}
       onFocus={() => setHot(true)}
       onBlur={() => setHot(false)}
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-full ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center rounded-full ${className} ${
+        showResult ? (result === "correct" ? "avatar-result-ok" : "avatar-result-bad") : ""
+      }`}
     >
       {hot ? (
         <span className="bad-fill flex h-full w-full items-center justify-center rounded-full">
           <TrashIcon />
         </span>
       ) : (
-        <AnimalAvatar id={avatar} className={className} />
+        <>
+          <AnimalAvatar id={avatar} className={className} />
+          {showResult ? (
+            <span
+              className={`avatar-result-badge ${result === "correct" ? "ok-fill" : "bad-fill"}`}
+              aria-hidden
+            >
+              {result === "correct" ? "✓" : "✕"}
+            </span>
+          ) : null}
+        </>
       )}
     </button>
   );

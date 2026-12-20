@@ -40,6 +40,7 @@ Structuur:
       "category": "Nederland",
       "question": "Wat is de hoofdvraag?",
       "timeLimit": 20,
+      "explanation": "Korte toelichting op het juiste antwoord.",
       "answers": [
         { "id": "a", "text": "Goed antwoord", "correct": true },
         { "id": "b", "text": "Afleider 1", "correct": false },
@@ -57,3 +58,4 @@ Regels:
 - Elke vraag heeft 2 tot 4 antwoorden.
 - Precies één antwoord heeft `"correct": true`.
 - `timeLimit` is in seconden. Ontbreekt die, dan geldt `defaultTimeLimit`.
+- `explanation` is optioneel. Die toelichting verschijnt op de tussenstand.

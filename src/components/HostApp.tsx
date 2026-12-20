@@ -3,9 +3,13 @@
 import QRCode from "qrcode";
 import { ChangeEvent, useEffect, useMemo, useState } from "react";
 import { AnswerShape } from "@/components/AnswerShape";
+import { AnswerExplanation } from "@/components/AnswerExplanation";
 import { AwardsList } from "@/components/AwardsList";
+import { BonusIntro } from "@/components/BonusIntro";
 import { Confetti } from "@/components/Confetti";
+import { FitText } from "@/components/FitText";
 import { HostMenu } from "@/components/HostMenu";
+import { HostReactions } from "@/components/HostReactions";
 import { HostTimeline } from "@/components/HostTimeline";
 import { KickAvatar } from "@/components/KickAvatar";
 import { LeaderboardList } from "@/components/LeaderboardList";
@@ -14,16 +18,23 @@ import { createGame, fetchNetwork, hostAction, subscribeToGame } from "@/lib/cli
 import { startLoungeMusic, stopLoungeMusic } from "@/lib/music";
 import { parseQuiz, parseQuizJson } from "@/lib/quiz";
 import { sounds, unlockAudio } from "@/lib/sounds";
-import { countdownPhrase } from "@/lib/phrases";
+import { BONUS_BADGE, countdownPhrase } from "@/lib/phrases";
 import { nextTheme } from "@/lib/theme";
+import { BONUS_INTRO_MS, LEADERBOARD_MS, REVEAL_MS } from "@/lib/timing";
 import { ANSWER_STYLES, type PublicGameState, type Quiz } from "@/lib/types";
 
 const HOST_KEY = "pubquiz-host";
+const DEFAULT_QUIZ_FILE = "/quizzes/quiz-2026.json";
+const BUILTIN_QUIZZES = [
+  { file: DEFAULT_QUIZ_FILE, title: "Jaarquiz 2026" },
+  { file: "/quizzes/quiz-luchtig.json", title: "Luchtige quiz" },
+] as const;
 
 type HostSession = { pin: string; hostToken: string };
 
 export function HostApp() {
   const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const [quizFile, setQuizFile] = useState(DEFAULT_QUIZ_FILE);
   const [quizError, setQuizError] = useState("");
   const [session, setSession] = useState<HostSession | null>(null);
   const [state, setState] = useState<PublicGameState | null>(null);
@@ -34,11 +45,34 @@ export function HostApp() {
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
-    fetch("/quizzes/quiz-2026.json")
-      .then((response) => response.json())
-      .then((raw) => setQuiz(parseQuiz(raw)))
-      .catch(() => setQuizError("De standaardquiz kon niet worden geladen"));
-  }, []);
+    if (!quizFile) return;
+    let cancelled = false;
+    const frame = requestAnimationFrame(() => {
+      setQuiz(null);
+      setQuizError("");
+    });
+    fetch(quizFile)
+      .then((response) => {
+        if (!response.ok) throw new Error("Quiz laden mislukt");
+        return response.json();
+      })
+      .then((raw) => {
+        if (!cancelled) setQuiz(parseQuiz(raw));
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setQuizError(
+            quizFile === DEFAULT_QUIZ_FILE
+              ? "De standaardquiz kon niet worden geladen"
+              : "De gekozen quiz kon niet worden geladen",
+          );
+        }
+      });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [quizFile]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -87,7 +121,7 @@ export function HostApp() {
   }, [session, theme]);
 
   useEffect(() => {
-    if (state?.phase === "countdown") sounds.go();
+    if (state?.phase === "countdown" || state?.phase === "bonus") sounds.go();
     if (state?.phase === "finished") sounds.podium();
   }, [state?.phase]);
 
@@ -118,10 +152,18 @@ export function HostApp() {
     return Math.max(0, Math.ceil((state.revealEndsAt - now) / 1000));
   }, [now, state]);
 
+  const bonusRemaining = useMemo(() => {
+    if (!state?.bonusEndsAt || state.phase !== "bonus") return 0;
+    return Math.max(0, Math.ceil((state.bonusEndsAt - now) / 1000));
+  }, [now, state]);
+
   const timeline = useMemo(() => {
     if (!state) return { endsAt: null, durationMs: 0 };
     if (state.phase === "countdown" && state.countdownEndsAt) {
       return { endsAt: state.countdownEndsAt, durationMs: 3000 };
+    }
+    if (state.phase === "bonus" && state.bonusEndsAt) {
+      return { endsAt: state.bonusEndsAt, durationMs: BONUS_INTRO_MS };
     }
     if (state.phase === "question" && state.question && state.questionStartedAt) {
       return {
@@ -130,10 +172,10 @@ export function HostApp() {
       };
     }
     if (state.phase === "reveal" && state.revealEndsAt) {
-      return { endsAt: state.revealEndsAt, durationMs: 5000 };
+      return { endsAt: state.revealEndsAt, durationMs: REVEAL_MS };
     }
     if (state.phase === "leaderboard" && state.leaderboardEndsAt) {
-      return { endsAt: state.leaderboardEndsAt, durationMs: 5000 };
+      return { endsAt: state.leaderboardEndsAt, durationMs: LEADERBOARD_MS };
     }
     return { endsAt: null, durationMs: 0 };
   }, [state]);
@@ -159,6 +201,7 @@ export function HostApp() {
     if (!file) return;
     try {
       const text = await file.text();
+      setQuizFile("");
       setQuiz(parseQuizJson(text));
       setQuizError("");
     } catch (err) {
@@ -229,6 +272,23 @@ export function HostApp() {
           <p className="muted mb-6">
             {quiz ? `${quiz.questions.length} vragen · standaard uit JSON` : "Even geduld"}
           </p>
+          <div className="mb-4">
+            <p className="mb-2 font-bold">Kies een quiz</p>
+            <div className="flex flex-col gap-2">
+              {BUILTIN_QUIZZES.map((item) => (
+                <button
+                  key={item.file}
+                  type="button"
+                  onClick={() => setQuizFile(item.file)}
+                  className={`rounded-2xl px-4 py-3 text-left font-bold ${
+                    quizFile === item.file ? "chip" : "chip-soft"
+                  }`}
+                >
+                  {item.title}
+                </button>
+              ))}
+            </div>
+          </div>
           <label className="chip-soft mb-4 block rounded-2xl p-4 font-bold">
             Andere JSON laden
             <input type="file" accept="application/json,.json" onChange={onFile} className="mt-2 block w-full" />
@@ -248,10 +308,20 @@ export function HostApp() {
     );
   }
 
+  const lockViewport =
+    state.phase === "question" ||
+    state.phase === "reveal" ||
+    state.phase === "countdown" ||
+    state.phase === "bonus";
+
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-6xl flex-1 flex-col px-6 py-6 pb-8">
+    <main
+      className={`mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 py-6 pb-8 ${
+        lockViewport ? "game-viewport" : "min-h-full"
+      }`}
+    >
       <HostTimeline endsAt={timeline.endsAt} durationMs={timeline.durationMs} />
-      <header className="mb-6 flex items-center justify-between gap-4">
+      <header className="mb-4 flex shrink-0 items-center justify-between gap-4 md:mb-6">
         <div>
           <p className="faint text-sm font-bold uppercase tracking-wide">{state.quizTitle}</p>
           <p className="display text-3xl font-black">Pincode {state.pin}</p>
@@ -345,6 +415,21 @@ export function HostApp() {
         </section>
       ) : null}
 
+      {state.phase === "bonus" ? (
+        <section className="flex flex-1 flex-col">
+          <BonusIntro remaining={state.autoAdvance ? bonusRemaining : 0} large />
+          {!state.autoAdvance ? (
+            <button
+              type="button"
+              onClick={() => act("next")}
+              className="btn-primary mx-auto mt-4 h-14 rounded-2xl px-8 text-xl font-black"
+            >
+              Daar gaan we
+            </button>
+          ) : null}
+        </section>
+      ) : null}
+
       {state.phase === "countdown" ? (
         <section className="flex flex-1 items-center justify-center">
           <p className="display text-8xl font-black">{countdownPhrase(state.question?.index ?? 0)}</p>
@@ -352,33 +437,46 @@ export function HostApp() {
       ) : null}
 
       {state.phase === "question" && state.question ? (
-        <section className="flex flex-1 flex-col">
-          <div className="mb-4 flex items-center justify-between">
-            <p className="muted font-bold">
-              {state.question.category} · vraag {state.question.index + 1}/{state.question.total}
-            </p>
-            <p className="timer-pill rounded-full px-4 py-1 text-2xl font-black">{remaining}</p>
+        <section className="flex min-h-0 flex-1 flex-col">
+          <div className="mb-3 flex shrink-0 items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="muted font-bold">
+                {state.question.category} · vraag {state.question.index + 1}/{state.question.total}
+              </p>
+              {state.question.bonus ? <p className="bonus-badge mt-2">{BONUS_BADGE}</p> : null}
+            </div>
+            <p className="timer-pill shrink-0 rounded-full px-4 py-1 text-2xl font-black">{remaining}</p>
           </div>
-          <h2 className="mb-6 text-4xl font-black leading-tight">{state.question.question}</h2>
-          <div className="grid flex-1 gap-4 md:grid-cols-2">
+          <FitText
+            as="h2"
+            text={state.question.question}
+            className="mb-3 min-w-0 shrink-0 text-2xl font-black leading-tight md:mb-4 md:text-4xl"
+          />
+          <div className="grid min-h-0 flex-1 gap-3 md:grid-cols-2 md:gap-4">
             {state.question.answers.map((answer, index) => {
               const style = ANSWER_STYLES[index];
               return (
                 <div
                   key={answer.id}
                   data-answer={index}
-                  className="answer-tile flex items-center gap-4 rounded-2xl px-5 py-6 text-2xl font-black"
+                  className="answer-tile flex min-h-0 items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-lg font-black md:gap-4 md:px-5 md:py-4 md:text-2xl"
                 >
                   <AnswerShape shape={style.shape} />
-                  {answer.text}
+                  <FitText
+                    as="span"
+                    text={answer.text}
+                    maxLines={3}
+                    minPx={13}
+                    className="answer-copy flex-1 text-lg font-black leading-tight md:text-2xl"
+                  />
                 </div>
               );
             })}
           </div>
-          <p className="mt-4 font-bold">
+          <p className="mt-3 shrink-0 font-bold">
             {state.players.filter((player) => player.answered).length}/{state.playerCount} antwoorden binnen
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex shrink-0 flex-wrap gap-2">
             {state.players.map((player) => (
               <span
                 key={player.id}
@@ -399,45 +497,61 @@ export function HostApp() {
       ) : null}
 
       {state.phase === "reveal" && state.question ? (
-        <section className="flex flex-1 flex-col">
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <h2 className="text-4xl font-black">{state.question.question}</h2>
+        <section className="flex min-h-0 flex-1 flex-col">
+          <div className="mb-3 flex shrink-0 items-start justify-between gap-4">
+            <FitText
+              as="h2"
+              text={state.question.question}
+              className="min-w-0 flex-1 text-2xl font-black leading-tight md:text-4xl"
+            />
             {state.autoAdvance ? (
-              <p className="timer-pill rounded-full px-4 py-1 text-2xl font-black">{revealRemaining}</p>
+              <p className="timer-pill shrink-0 rounded-full px-4 py-1 text-2xl font-black">{revealRemaining}</p>
             ) : null}
           </div>
-          <div className="mb-4 grid gap-3 md:grid-cols-2">
+          <div className="mb-4 grid min-h-0 flex-1 gap-3 md:grid-cols-2">
             {state.question.answers.map((answer, index) => {
               const style = ANSWER_STYLES[index];
               return (
                 <div
                   key={answer.id}
                   data-answer={index}
-                  className={`answer-tile flex items-center gap-4 rounded-2xl px-5 py-4 text-2xl font-black ${answer.correct ? "answer-correct" : "answer-wrong"}`}
+                  className={`answer-tile flex min-h-0 items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-lg font-black md:gap-4 md:px-5 md:py-4 md:text-2xl ${answer.correct ? "answer-correct" : "answer-wrong"}`}
                 >
                   <AnswerShape shape={style.shape} />
-                  {answer.text}
+                  <FitText
+                    as="span"
+                    text={answer.text}
+                    maxLines={3}
+                    minPx={13}
+                    className="answer-copy flex-1 text-lg font-black leading-tight md:text-2xl"
+                  />
                   {answer.correct ? <span className="answer-correct-badge">Juist</span> : null}
                 </div>
               );
             })}
           </div>
-          <div className="mt-auto">
+          <div className="mt-auto shrink-0">
             <div className="mb-3 flex flex-wrap gap-2">
-              {state.players.map((player) => (
-                <span
-                  key={player.id}
-                  className="chip-soft flex items-center gap-2 rounded-full py-1 pl-1 pr-2 text-sm font-black"
-                >
-                  <KickAvatar
-                    avatar={player.avatar}
-                    name={player.name}
-                    className="h-8 w-8"
-                    onKick={() => kick(player.id, player.name)}
-                  />
-                  {player.name}
-                </span>
-              ))}
+              {state.players.map((player) => {
+                const correct = player.lastCorrect === true;
+                return (
+                  <span
+                    key={player.id}
+                    className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-2 text-sm font-black ${
+                      correct ? "chip-ok" : "chip-bad"
+                    }`}
+                  >
+                    <KickAvatar
+                      avatar={player.avatar}
+                      name={player.name}
+                      className="h-8 w-8"
+                      result={correct ? "correct" : "wrong"}
+                      onKick={() => kick(player.id, player.name)}
+                    />
+                    {player.name}
+                  </span>
+                );
+              })}
             </div>
             {state.autoAdvance ? (
               <p className="muted mb-3 font-bold">
@@ -472,6 +586,9 @@ export function HostApp() {
             ) : null}
           </div>
           {state.phase === "finished" ? <AwardsList awards={state.awards ?? []} /> : null}
+          {state.phase === "leaderboard" ? (
+            <AnswerExplanation text={state.question?.explanation} />
+          ) : null}
           <LeaderboardList
             key={`${state.phase}-${state.question?.index ?? "end"}`}
             players={state.players}
@@ -495,6 +612,7 @@ export function HostApp() {
           {state.phase === "leaderboard" ? autoAdvanceToggle : null}
         </section>
       ) : null}
+      <HostReactions reactions={state.reactions} />
     </main>
   );
 }

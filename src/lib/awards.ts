@@ -9,6 +9,8 @@ export type AwardCandidate = {
   wrongCount: number;
   fastestCorrectMs: number | null;
   longestStreak: number;
+  thumbsUpCount: number;
+  thumbsDownCount: number;
 };
 
 function formatNames(names: string[]) {
@@ -158,6 +160,36 @@ export function buildAwards(players: AwardCandidate[], questionCount: number): P
         false,
         `${topWrong} ${topWrong === 1 ? "fout antwoord" : "foute antwoorden"}`,
         mostWrong,
+      ),
+    );
+  }
+
+  const mostUp = winnersBy(players, (player) => player.thumbsUpCount, "max");
+  const topUp = mostUp[0]?.thumbsUpCount ?? 0;
+  if (topUp > 0 && (players.length === 1 || distinctive(mostUp, players.length))) {
+    awards.push(
+      award(
+        "most-thumbs-up",
+        "Meeste duimen omhoog",
+        "De meeste duimen omhoog",
+        true,
+        `${topUp} ${topUp === 1 ? "duim omhoog" : "duimen omhoog"}`,
+        mostUp,
+      ),
+    );
+  }
+
+  const mostDown = winnersBy(players, (player) => player.thumbsDownCount, "max");
+  const topDown = mostDown[0]?.thumbsDownCount ?? 0;
+  if (topDown > 0 && (players.length === 1 || distinctive(mostDown, players.length))) {
+    awards.push(
+      award(
+        "most-thumbs-down",
+        "Meeste duimen omlaag",
+        "De meeste duimen omlaag",
+        true,
+        `${topDown} ${topDown === 1 ? "duim omlaag" : "duimen omlaag"}`,
+        mostDown,
       ),
     );
   }

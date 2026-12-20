@@ -1,20 +1,24 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { AnswerExplanation } from "@/components/AnswerExplanation";
 import { AnimalAvatar } from "@/components/AnimalAvatar";
-import { AnswerShape } from "@/components/AnswerShape";
 import { AvatarPicker } from "@/components/AvatarPicker";
+import { PlayerAnswerGrid } from "@/components/PlayerAnswerGrid";
 import { AwardsList } from "@/components/AwardsList";
+import { BonusIntro } from "@/components/BonusIntro";
 import { Confetti } from "@/components/Confetti";
+import { FitText } from "@/components/FitText";
 import { LeaderboardList } from "@/components/LeaderboardList";
 import { PinSwitcher } from "@/components/PinSwitcher";
 import { PlayerMenu } from "@/components/PlayerMenu";
+import { ReactionButtons } from "@/components/ReactionButtons";
 import { useTheme } from "@/components/ThemeProvider";
-import { joinGame, leaveGame, markReady, setAvatar, submitAnswer, subscribeToGame } from "@/lib/client";
+import { joinGame, leaveGame, markReady, reactToLeaderboard, setAvatar, submitAnswer, subscribeToGame } from "@/lib/client";
 import { DEFAULT_AVATAR, isAvatarId, type AvatarId } from "@/lib/avatars";
 import { sounds, unlockAudio } from "@/lib/sounds";
-import { answeredPhrase, countdownPhrase, waitingPhrase } from "@/lib/phrases";
-import { ANSWER_STYLES, type PublicGameState } from "@/lib/types";
+import { answeredPhrase, BONUS_BADGE, countdownPhrase, waitingPhrase } from "@/lib/phrases";
+import { type PublicGameState, type ReactionValue } from "@/lib/types";
 
 const JOIN_DRAFT_KEY = "pubquiz-join-draft";
 
@@ -99,7 +103,17 @@ export function PlayApp({ pin }: { pin: string }) {
 
   useEffect(() => {
     if (!playerId) return;
-    return subscribeToGame(pin, { role: "player", playerId }, setState, setError);
+    return subscribeToGame(
+      pin,
+      { role: "player", playerId },
+      (next) => {
+        setError((current) =>
+          current === "Verbinding verbroken. Probeer de pagina te vernieuwen." ? "" : current,
+        );
+        setState(next);
+      },
+      setError,
+    );
   }, [pin, playerId]);
 
   useEffect(() => {
@@ -128,6 +142,7 @@ export function PlayApp({ pin }: { pin: string }) {
 
   const remaining = useMemo(() => {
     if (!state?.question || !state.questionStartedAt || state.phase !== "question") return 0;
+    if (!now) return state.question.timeLimit;
     const elapsed = (now - state.questionStartedAt) / 1000;
     return Math.max(0, Math.ceil(state.question.timeLimit - elapsed));
   }, [now, state]);
@@ -221,12 +236,21 @@ export function PlayApp({ pin }: { pin: string }) {
 
   async function onAnswer(answerId: string) {
     if (!playerId) return;
-    await unlockAudio();
+    void unlockAudio();
     try {
       setState(await submitAnswer(pin, playerId, answerId));
       sounds.lock();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Antwoord mislukt");
+    }
+  }
+
+  async function onReact(value: ReactionValue) {
+    if (!playerId) return;
+    try {
+      setState(await reactToLeaderboard(pin, playerId, value));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Duim geven mislukt");
     }
   }
 
@@ -279,9 +303,20 @@ export function PlayApp({ pin }: { pin: string }) {
     );
   }
 
+  const lockViewport =
+    state.phase === "question" ||
+    state.phase === "countdown" ||
+    state.phase === "bonus" ||
+    state.phase === "reveal";
+  const selectedAnswerId = state.you?.selectedAnswerId ?? null;
+
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-lg flex-1 flex-col px-4 py-5">
-      <header className="mb-4 flex items-center justify-between">
+    <main
+      className={`mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-5 ${
+        lockViewport ? "game-viewport" : "min-h-full"
+      }`}
+    >
+      <header className="mb-4 flex shrink-0 items-center justify-between">
         <div className="flex items-center gap-3">
           <AnimalAvatar id={state.you?.avatar} className="h-12 w-12" />
           <div>
@@ -332,6 +367,8 @@ export function PlayApp({ pin }: { pin: string }) {
         </section>
       ) : null}
 
+      {state.phase === "bonus" ? <BonusIntro /> : null}
+
       {state.phase === "countdown" ? (
         <section className="flex flex-1 items-center justify-center">
           <p className="display text-6xl font-black">{countdownPhrase(state.question?.index ?? 0)}</p>
@@ -339,51 +376,79 @@ export function PlayApp({ pin }: { pin: string }) {
       ) : null}
 
       {state.phase === "question" && state.question ? (
-        <section className="flex flex-1 flex-col">
-          <div className="mb-3 flex items-center justify-between">
-            <p className="font-bold">
-              Vraag {state.question.index + 1}/{state.question.total}
-            </p>
-            <p className="timer-pill rounded-full px-3 py-1 font-black">{remaining}</p>
+        <section className="flex min-h-0 flex-1 flex-col">
+          <div className="mb-3 flex shrink-0 items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-bold">
+                Vraag {state.question.index + 1}/{state.question.total}
+              </p>
+              {state.question.bonus ? <p className="bonus-badge mt-2">{BONUS_BADGE}</p> : null}
+            </div>
+            <p className="timer-pill shrink-0 rounded-full px-3 py-1 font-black">{remaining}</p>
           </div>
-          <p className="mb-4 text-lg font-bold">{state.question.question}</p>
+          <FitText
+            as="p"
+            text={state.question.question}
+            className="mb-3 min-w-0 shrink-0 text-base font-bold leading-snug sm:text-lg"
+          />
           {state.you?.canAnswer === false ? (
-            <div className="kahoot-card flex flex-1 items-center justify-center rounded-3xl p-8 text-center">
+            <div className="kahoot-card flex min-h-0 flex-1 items-center justify-center rounded-3xl p-8 text-center">
               <div>
-                <p className="text-3xl font-black">Deze vraag kun je niet meer beantwoorden</p>
+                <FitText
+                  as="p"
+                  text="Deze vraag kun je niet meer beantwoorden"
+                  className="text-2xl font-black sm:text-3xl"
+                />
                 <p className="muted mt-3 text-lg">Wacht op de volgende vraag.</p>
               </div>
             </div>
-          ) : state.you?.answered ? (
-            <div className="kahoot-card flex flex-1 items-center justify-center rounded-3xl p-8 text-center">
-              <p className="text-3xl font-black">{answeredPhrase(state.question?.index ?? 0)}</p>
-            </div>
           ) : (
-            <div className="grid min-h-[52vh] flex-1 grid-cols-2 gap-3">
-              {state.question.answers.map((answer, index) => {
-                const style = ANSWER_STYLES[index];
-                return (
-                  <button
-                    key={answer.id}
-                    type="button"
-                    data-answer={index}
-                    onClick={() => onAnswer(answer.id)}
-                    className="answer-tile flex min-h-32 flex-col items-center justify-center gap-3 rounded-2xl p-4 text-lg font-black"
-                  >
-                    <AnswerShape shape={style.shape} />
-                    {answer.text}
-                  </button>
-                );
-              })}
-            </div>
+            <>
+              {state.you?.answered ? (
+                <p className="mb-3 shrink-0 text-center text-lg font-black">
+                  {answeredPhrase(state.question.index)}
+                </p>
+              ) : null}
+              <PlayerAnswerGrid
+                answers={state.question.answers}
+                selectedAnswerId={selectedAnswerId}
+                locked={Boolean(state.you?.answered)}
+                onPick={state.you?.answered ? undefined : onAnswer}
+              />
+            </>
           )}
         </section>
       ) : null}
 
       {state.phase === "reveal" ? (
-        <section className="kahoot-card flex flex-1 flex-col items-center justify-center rounded-3xl p-8 text-center">
-          <h1 className="text-4xl font-black">{answeredPhrase(state.question?.index ?? 0)}</h1>
-          <p className="muted mt-3 text-lg">{waitingPhrase(state.question?.index ?? 0)}</p>
+        <section className="flex min-h-0 flex-1 flex-col">
+          {state.question ? (
+            <>
+              <FitText
+                as="p"
+                text={state.question.question}
+                className="mb-3 min-w-0 shrink-0 text-base font-bold leading-snug sm:text-lg"
+              />
+              <p className="mb-3 shrink-0 text-center text-lg font-black">
+                {state.you?.answered
+                  ? answeredPhrase(state.question.index)
+                  : "Je hebt geen antwoord gegeven"}
+              </p>
+              <PlayerAnswerGrid
+                answers={state.question.answers}
+                selectedAnswerId={selectedAnswerId}
+                locked
+              />
+              <p className="muted mt-3 shrink-0 text-center text-base font-bold">
+                {waitingPhrase(state.question.index)}
+              </p>
+            </>
+          ) : (
+            <div className="kahoot-card flex flex-1 flex-col items-center justify-center rounded-3xl p-8 text-center">
+              <h1 className="text-4xl font-black">{answeredPhrase(0)}</h1>
+              <p className="muted mt-3 text-lg">{waitingPhrase(0)}</p>
+            </div>
+          )}
         </section>
       ) : null}
 
@@ -399,6 +464,21 @@ export function PlayApp({ pin }: { pin: string }) {
               <p className="mt-1 text-xl font-black">+{state.you?.lastPoints ?? 0}</p>
             </div>
           ) : null}
+          {state.phase === "leaderboard" && state.question ? (
+            <div className="mb-5">
+              <p className="mb-2 font-black">
+                {selectedAnswerId ? "Jouw antwoord" : "Je hebt geen antwoord gegeven"}
+              </p>
+              <PlayerAnswerGrid
+                answers={state.question.answers}
+                selectedAnswerId={selectedAnswerId}
+                locked
+                showCorrect
+                compact
+              />
+            </div>
+          ) : null}
+          <ReactionButtons value={state.you?.reaction} onReact={(value) => void onReact(value)} />
           <div className="mb-2 flex items-center justify-between gap-3">
             <h1 className="text-3xl font-black">
               {state.phase === "finished" ? "Eindstand" : "Tussenstand"}
@@ -411,6 +491,9 @@ export function PlayApp({ pin }: { pin: string }) {
           </div>
           {state.phase === "finished" ? (
             <AwardsList awards={state.awards ?? []} compact />
+          ) : null}
+          {state.phase === "leaderboard" ? (
+            <AnswerExplanation text={state.question?.explanation} />
           ) : null}
           <LeaderboardList
             key={`${state.phase}-${state.question?.index ?? "end"}`}

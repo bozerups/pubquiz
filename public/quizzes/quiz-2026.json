@@ -10,11 +10,28 @@
       "category": "Nederland",
       "question": "Bij welke telecomprovider werden in februari 2026 gegevens van ruim zes miljoen accounts buitgemaakt?",
       "timeLimit": 20,
+      "explanation": "Odido was de getroffen provider: in februari 2026 werden gegevens van ruim zes miljoen accounts buitgemaakt.",
       "answers": [
-        { "id": "a", "text": "KPN", "correct": false },
-        { "id": "b", "text": "Odido", "correct": true },
-        { "id": "c", "text": "VodafoneZiggo", "correct": false },
-        { "id": "d", "text": "Tele2", "correct": false }
+        {
+          "id": "a",
+          "text": "KPN",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Odido",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "VodafoneZiggo",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Tele2",
+          "correct": false
+        }
       ]
     },
     {
@@ -22,11 +39,28 @@
       "category": "Nederland",
       "question": "Welke gemeente voerde in maart 2026 als eerste in Nederland een fatbikeverbod in de binnenstad in?",
       "timeLimit": 20,
+      "explanation": "Enschede voerde in maart 2026 als eerste gemeente in Nederland een fatbikeverbod in de binnenstad in.",
       "answers": [
-        { "id": "a", "text": "Amsterdam", "correct": false },
-        { "id": "b", "text": "Utrecht", "correct": false },
-        { "id": "c", "text": "Enschede", "correct": true },
-        { "id": "d", "text": "Groningen", "correct": false }
+        {
+          "id": "a",
+          "text": "Amsterdam",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Utrecht",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Enschede",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Groningen",
+          "correct": false
+        }
       ]
     },
     {
@@ -34,11 +68,28 @@
       "category": "Nederland",
       "question": "Welke Roemeense kunstschat, in januari 2025 gestolen uit het Drents Museum, werd in april 2026 teruggevonden?",
       "timeLimit": 25,
+      "explanation": "De gouden helm van Coțofenești werd in januari 2025 uit het Drents Museum gestolen en in april 2026 teruggevonden.",
       "answers": [
-        { "id": "a", "text": "De gouden helm van Coțofenești", "correct": true },
-        { "id": "b", "text": "De kroon van Stefanus", "correct": false },
-        { "id": "c", "text": "Het masker van Agamemnon", "correct": false },
-        { "id": "d", "text": "De schijf van Nebra", "correct": false }
+        {
+          "id": "a",
+          "text": "De gouden helm van Coțofenești",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "De kroon van Stefanus",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Het masker van Agamemnon",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "De schijf van Nebra",
+          "correct": false
+        }
       ]
     },
     {
@@ -46,11 +97,28 @@
       "category": "Nederland",
       "question": "In welk Limburgs dorp werd op 26 juni 2026 met 39,4 °C de hoogste junitemperatuur ooit in Nederland gemeten?",
       "timeLimit": 20,
+      "explanation": "In Ell werd op 26 juni 2026 met 39,4 °C de hoogste junitemperatuur ooit in Nederland gemeten.",
       "answers": [
-        { "id": "a", "text": "Valkenburg", "correct": false },
-        { "id": "b", "text": "Ell", "correct": true },
-        { "id": "c", "text": "Thorn", "correct": false },
-        { "id": "d", "text": "Arcen", "correct": false }
+        {
+          "id": "a",
+          "text": "Valkenburg",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Ell",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Thorn",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Arcen",
+          "correct": false
+        }
       ]
     },
     {
@@ -58,11 +126,28 @@
       "category": "Nederland",
       "question": "Waar overnachtten koning Willem-Alexander en koningin Máxima in april 2026 op uitnodiging van president Trump?",
       "timeLimit": 20,
+      "explanation": "Koning Willem-Alexander en koningin Máxima overnachtten in april 2026 in het Witte Huis, op uitnodiging van president Trump.",
       "answers": [
-        { "id": "a", "text": "Camp David", "correct": false },
-        { "id": "b", "text": "Mar-a-Lago", "correct": false },
-        { "id": "c", "text": "Het Witte Huis", "correct": true },
-        { "id": "d", "text": "Blair House", "correct": false }
+        {
+          "id": "a",
+          "text": "Camp David",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Mar-a-Lago",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Het Witte Huis",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Blair House",
+          "correct": false
+        }
       ]
     },
     {
@@ -70,11 +155,28 @@
       "category": "Nederland",
       "question": "Welke Amsterdamse kerk bij het Vondelpark werd in de nieuwjaarsnacht van 2026 door brand verwoest?",
       "timeLimit": 20,
+      "explanation": "De Vondelkerk bij het Vondelpark werd in de nieuwjaarsnacht van 2026 door brand verwoest.",
       "answers": [
-        { "id": "a", "text": "De Westerkerk", "correct": false },
-        { "id": "b", "text": "De Vondelkerk", "correct": true },
-        { "id": "c", "text": "De Oude Kerk", "correct": false },
-        { "id": "d", "text": "De Krijtberg", "correct": false }
+        {
+          "id": "a",
+          "text": "De Westerkerk",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "De Vondelkerk",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "De Oude Kerk",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "De Krijtberg",
+          "correct": false
+        }
       ]
     },
     {
@@ -82,11 +184,28 @@
       "category": "Nederland",
       "question": "Welke studie begon prinses Ariane in 2026 aan de TU Delft?",
       "timeLimit": 20,
+      "explanation": "Prinses Ariane begon in 2026 aan de TU Delft aan de studie Luchtvaart- en Ruimtevaarttechniek.",
       "answers": [
-        { "id": "a", "text": "Bouwkunde", "correct": false },
-        { "id": "b", "text": "Werktuigbouwkunde", "correct": false },
-        { "id": "c", "text": "Luchtvaart- en Ruimtevaarttechniek", "correct": true },
-        { "id": "d", "text": "Technische Bestuurskunde", "correct": false }
+        {
+          "id": "a",
+          "text": "Bouwkunde",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Werktuigbouwkunde",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Luchtvaart- en Ruimtevaarttechniek",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Technische Bestuurskunde",
+          "correct": false
+        }
       ]
     },
     {
@@ -94,11 +213,28 @@
       "category": "Nederland",
       "question": "Hoe heet de groep van zeven Kamerleden die zich in januari 2026 afsplitste van de PVV?",
       "timeLimit": 20,
+      "explanation": "Zeven Kamerleden splitsten zich in januari 2026 af van de PVV en gingen verder als Groep Markuszower.",
       "answers": [
-        { "id": "a", "text": "Groep Wilders", "correct": false },
-        { "id": "b", "text": "Groep Markuszower", "correct": true },
-        { "id": "c", "text": "Groep Faber", "correct": false },
-        { "id": "d", "text": "Groep Agema", "correct": false }
+        {
+          "id": "a",
+          "text": "Groep Wilders",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Groep Markuszower",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Groep Faber",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Groep Agema",
+          "correct": false
+        }
       ]
     },
     {
@@ -106,11 +242,28 @@
       "category": "Nederland",
       "question": "In welke Brabantse vestingstad kwam Sinterklaas op 14 november 2026 aan voor de landelijke intocht?",
       "timeLimit": 20,
+      "explanation": "Sinterklaas kwam op 14 november 2026 aan in de Brabantse vestingstad Grave voor de landelijke intocht.",
       "answers": [
-        { "id": "a", "text": "Heusden", "correct": false },
-        { "id": "b", "text": "Willemstad", "correct": false },
-        { "id": "c", "text": "Grave", "correct": true },
-        { "id": "d", "text": "Bergen op Zoom", "correct": false }
+        {
+          "id": "a",
+          "text": "Heusden",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Willemstad",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Grave",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Bergen op Zoom",
+          "correct": false
+        }
       ]
     },
     {
@@ -118,11 +271,28 @@
       "category": "Sport",
       "question": "Hoeveel gouden medailles won Nederland op de Winterspelen van 2026, een record voor één editie?",
       "timeLimit": 20,
+      "explanation": "Nederland won tien gouden medailles op de Winterspelen van 2026, een record voor één editie.",
       "answers": [
-        { "id": "a", "text": "Acht", "correct": false },
-        { "id": "b", "text": "Negen", "correct": false },
-        { "id": "c", "text": "Tien", "correct": true },
-        { "id": "d", "text": "Twaalf", "correct": false }
+        {
+          "id": "a",
+          "text": "Acht",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Negen",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Tien",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Twaalf",
+          "correct": false
+        }
       ]
     },
     {
@@ -130,11 +300,28 @@
       "category": "Sport",
       "question": "Welke shorttracker won op de Winterspelen van 2026 drie keer goud?",
       "timeLimit": 20,
+      "explanation": "Shorttracker Jens van 't Wout won op de Winterspelen van 2026 drie keer goud.",
       "answers": [
-        { "id": "a", "text": "Sjinkie Knegt", "correct": false },
-        { "id": "b", "text": "Jens van 't Wout", "correct": true },
-        { "id": "c", "text": "Itzhak de Laat", "correct": false },
-        { "id": "d", "text": "Daan Breeuwsma", "correct": false }
+        {
+          "id": "a",
+          "text": "Sjinkie Knegt",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Jens van 't Wout",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Itzhak de Laat",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Daan Breeuwsma",
+          "correct": false
+        }
       ]
     },
     {
@@ -142,11 +329,28 @@
       "category": "Sport",
       "question": "Wie werd met tien doelpunten topscorer van het WK voetbal van 2026?",
       "timeLimit": 20,
+      "explanation": "Kylian Mbappé werd met tien doelpunten topscorer van het WK voetbal van 2026.",
       "answers": [
-        { "id": "a", "text": "Harry Kane", "correct": false },
-        { "id": "b", "text": "Kylian Mbappé", "correct": true },
-        { "id": "c", "text": "Erling Haaland", "correct": false },
-        { "id": "d", "text": "Vinícius Júnior", "correct": false }
+        {
+          "id": "a",
+          "text": "Harry Kane",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Kylian Mbappé",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Erling Haaland",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Vinícius Júnior",
+          "correct": false
+        }
       ]
     },
     {
@@ -154,11 +358,28 @@
       "category": "Sport",
       "question": "Welke Spanjaard werd in augustus 2026 gepresenteerd als bondscoach van het Nederlands elftal?",
       "timeLimit": 20,
+      "explanation": "Xavi Hernández werd in augustus 2026 gepresenteerd als bondscoach van het Nederlands elftal.",
       "answers": [
-        { "id": "a", "text": "Luis Enrique", "correct": false },
-        { "id": "b", "text": "Pep Guardiola", "correct": false },
-        { "id": "c", "text": "Xavi Hernández", "correct": true },
-        { "id": "d", "text": "Unai Emery", "correct": false }
+        {
+          "id": "a",
+          "text": "Luis Enrique",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Pep Guardiola",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Xavi Hernández",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Unai Emery",
+          "correct": false
+        }
       ]
     },
     {
@@ -166,11 +387,28 @@
       "category": "Sport",
       "question": "Welke club won in 2026 de Champions League door Arsenal na strafschoppen te verslaan?",
       "timeLimit": 20,
+      "explanation": "Paris Saint-Germain won in 2026 de Champions League door Arsenal na strafschoppen te verslaan.",
       "answers": [
-        { "id": "a", "text": "Real Madrid", "correct": false },
-        { "id": "b", "text": "Paris Saint-Germain", "correct": true },
-        { "id": "c", "text": "Bayern München", "correct": false },
-        { "id": "d", "text": "Inter", "correct": false }
+        {
+          "id": "a",
+          "text": "Real Madrid",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Paris Saint-Germain",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Bayern München",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Inter",
+          "correct": false
+        }
       ]
     },
     {
@@ -178,11 +416,28 @@
       "category": "Sport",
       "question": "Welke club werd op 5 april 2026 landskampioen, vroeger in het seizoen dan ooit in de Eredivisie?",
       "timeLimit": 20,
+      "explanation": "PSV werd op 5 april 2026 landskampioen, vroeger in het seizoen dan ooit in de Eredivisie.",
       "answers": [
-        { "id": "a", "text": "Ajax", "correct": false },
-        { "id": "b", "text": "Feyenoord", "correct": false },
-        { "id": "c", "text": "PSV", "correct": true },
-        { "id": "d", "text": "AZ", "correct": false }
+        {
+          "id": "a",
+          "text": "Ajax",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Feyenoord",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "PSV",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "AZ",
+          "correct": false
+        }
       ]
     },
     {
@@ -190,11 +445,28 @@
       "category": "Sport",
       "question": "De hoeveelste eindzege in de Tour de France boekte Tadej Pogačar in 2026?",
       "timeLimit": 20,
+      "explanation": "Tadej Pogačar boekte in 2026 zijn vijfde eindzege in de Tour de France.",
       "answers": [
-        { "id": "a", "text": "Zijn derde", "correct": false },
-        { "id": "b", "text": "Zijn vierde", "correct": false },
-        { "id": "c", "text": "Zijn vijfde", "correct": true },
-        { "id": "d", "text": "Zijn zesde", "correct": false }
+        {
+          "id": "a",
+          "text": "Zijn derde",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Zijn vierde",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Zijn vijfde",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Zijn zesde",
+          "correct": false
+        }
       ]
     },
     {
@@ -202,11 +474,28 @@
       "category": "Sport",
       "question": "Welke Nederlandse won in 2026 als eerste renster voor de tweede keer de Tour de France Femmes?",
       "timeLimit": 20,
+      "explanation": "Demi Vollering werd in 2026 de eerste renster die voor de tweede keer de Tour de France Femmes won.",
       "answers": [
-        { "id": "a", "text": "Annemiek van Vleuten", "correct": false },
-        { "id": "b", "text": "Lorena Wiebes", "correct": false },
-        { "id": "c", "text": "Demi Vollering", "correct": true },
-        { "id": "d", "text": "Marianne Vos", "correct": false }
+        {
+          "id": "a",
+          "text": "Annemiek van Vleuten",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Lorena Wiebes",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Demi Vollering",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Marianne Vos",
+          "correct": false
+        }
       ]
     },
     {
@@ -214,11 +503,28 @@
       "category": "Sport",
       "question": "Welke Duitse tennisser won in 2026 zowel Roland Garros als de US Open, zijn eerste twee grandslamtitels?",
       "timeLimit": 20,
+      "explanation": "Alexander Zverev won in 2026 zowel Roland Garros als de US Open, zijn eerste twee grandslamtitels.",
       "answers": [
-        { "id": "a", "text": "Alexander Zverev", "correct": true },
-        { "id": "b", "text": "Jan-Lennard Struff", "correct": false },
-        { "id": "c", "text": "Daniel Altmaier", "correct": false },
-        { "id": "d", "text": "Tommy Haas", "correct": false }
+        {
+          "id": "a",
+          "text": "Alexander Zverev",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Jan-Lennard Struff",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Daniel Altmaier",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Tommy Haas",
+          "correct": false
+        }
       ]
     },
     {
@@ -226,11 +532,28 @@
       "category": "Sport",
       "question": "Welke 20-jarige Italiaan werd in november 2026 de jongste wereldkampioen Formule 1 ooit?",
       "timeLimit": 20,
+      "explanation": "De 20-jarige Kimi Antonelli werd in november 2026 de jongste wereldkampioen Formule 1 ooit.",
       "answers": [
-        { "id": "a", "text": "Oliver Bearman", "correct": false },
-        { "id": "b", "text": "Kimi Antonelli", "correct": true },
-        { "id": "c", "text": "Isack Hadjar", "correct": false },
-        { "id": "d", "text": "Gabriel Bortoleto", "correct": false }
+        {
+          "id": "a",
+          "text": "Oliver Bearman",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Kimi Antonelli",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Isack Hadjar",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Gabriel Bortoleto",
+          "correct": false
+        }
       ]
     },
     {
@@ -238,11 +561,28 @@
       "category": "Muziek, film en tv",
       "question": "Welk land won in mei 2026 voor het eerst het Eurovisiesongfestival?",
       "timeLimit": 20,
+      "explanation": "Bulgarije won in mei 2026 voor het eerst het Eurovisiesongfestival.",
       "answers": [
-        { "id": "a", "text": "Kroatië", "correct": false },
-        { "id": "b", "text": "Bulgarije", "correct": true },
-        { "id": "c", "text": "Estland", "correct": false },
-        { "id": "d", "text": "Portugal", "correct": false }
+        {
+          "id": "a",
+          "text": "Kroatië",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Bulgarije",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Estland",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Portugal",
+          "correct": false
+        }
       ]
     },
     {
@@ -250,11 +590,28 @@
       "category": "Muziek, film en tv",
       "question": "Waarom deed Nederland in 2026 niet mee aan het Eurovisiesongfestival?",
       "timeLimit": 25,
+      "explanation": "Nederland deed in 2026 niet mee aan het Eurovisiesongfestival, uit protest tegen de deelname van Israël.",
       "answers": [
-        { "id": "a", "text": "Vanwege een conflict met de organisatie over het puntensysteem", "correct": false },
-        { "id": "b", "text": "Uit protest tegen de deelname van Israël", "correct": true },
-        { "id": "c", "text": "Omdat de publieke omroep geen budget had", "correct": false },
-        { "id": "d", "text": "Omdat de nationale finale werd afgelast", "correct": false }
+        {
+          "id": "a",
+          "text": "Vanwege een conflict met de organisatie over het puntensysteem",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Uit protest tegen de deelname van Israël",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Omdat de publieke omroep geen budget had",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Omdat de nationale finale werd afgelast",
+          "correct": false
+        }
       ]
     },
     {
@@ -262,11 +619,28 @@
       "category": "Muziek, film en tv",
       "question": "Welke acteur won in 2026 de Oscar voor beste acteur voor zijn rol in Sinners?",
       "timeLimit": 20,
+      "explanation": "Michael B. Jordan won in 2026 de Oscar voor beste acteur voor zijn rol in Sinners.",
       "answers": [
-        { "id": "a", "text": "Michael B. Jordan", "correct": true },
-        { "id": "b", "text": "Timothée Chalamet", "correct": false },
-        { "id": "c", "text": "Colman Domingo", "correct": false },
-        { "id": "d", "text": "Austin Butler", "correct": false }
+        {
+          "id": "a",
+          "text": "Michael B. Jordan",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Timothée Chalamet",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Colman Domingo",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Austin Butler",
+          "correct": false
+        }
       ]
     },
     {
@@ -274,11 +648,28 @@
       "category": "Muziek, film en tv",
       "question": "Welke Ierse actrice won in 2026 de Oscar voor beste actrice voor haar rol in Hamnet?",
       "timeLimit": 20,
+      "explanation": "Jessie Buckley won in 2026 de Oscar voor beste actrice voor haar rol in Hamnet.",
       "answers": [
-        { "id": "a", "text": "Saoirse Ronan", "correct": false },
-        { "id": "b", "text": "Jessie Buckley", "correct": true },
-        { "id": "c", "text": "Kerry Condon", "correct": false },
-        { "id": "d", "text": "Caitríona Balfe", "correct": false }
+        {
+          "id": "a",
+          "text": "Saoirse Ronan",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Jessie Buckley",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Kerry Condon",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Caitríona Balfe",
+          "correct": false
+        }
       ]
     },
     {
@@ -286,11 +677,28 @@
       "category": "Muziek, film en tv",
       "question": "Welk programma won in oktober 2026 de Gouden Televizier-Ring?",
       "timeLimit": 20,
+      "explanation": "De Bondgenoten won in oktober 2026 de Gouden Televizier-Ring.",
       "answers": [
-        { "id": "a", "text": "Wie is de Mol?", "correct": false },
-        { "id": "b", "text": "De Bondgenoten", "correct": true },
-        { "id": "c", "text": "Even tot hier", "correct": false },
-        { "id": "d", "text": "Boer zoekt Vrouw", "correct": false }
+        {
+          "id": "a",
+          "text": "Wie is de Mol?",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "De Bondgenoten",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Even tot hier",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Boer zoekt Vrouw",
+          "correct": false
+        }
       ]
     },
     {
@@ -298,11 +706,28 @@
       "category": "Muziek, film en tv",
       "question": "Welke film van de Roemeense regisseur Cristian Mungiu won in 2026 de Gouden Palm in Cannes?",
       "timeLimit": 20,
+      "explanation": "Fjord van de Roemeense regisseur Cristian Mungiu won in 2026 de Gouden Palm in Cannes.",
       "answers": [
-        { "id": "a", "text": "R.M.N.", "correct": false },
-        { "id": "b", "text": "Fjord", "correct": true },
-        { "id": "c", "text": "Graduation", "correct": false },
-        { "id": "d", "text": "Beyond the Hills", "correct": false }
+        {
+          "id": "a",
+          "text": "R.M.N.",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Fjord",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Graduation",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Beyond the Hills",
+          "correct": false
+        }
       ]
     },
     {
@@ -310,11 +735,28 @@
       "category": "Muziek, film en tv",
       "question": "Welke Canadese dichter kreeg in 2026 de Nobelprijs voor Literatuur?",
       "timeLimit": 20,
+      "explanation": "De Canadese dichter Anne Carson kreeg in 2026 de Nobelprijs voor Literatuur.",
       "answers": [
-        { "id": "a", "text": "Margaret Atwood", "correct": false },
-        { "id": "b", "text": "Anne Carson", "correct": true },
-        { "id": "c", "text": "Alice Munro", "correct": false },
-        { "id": "d", "text": "Michael Ondaatje", "correct": false }
+        {
+          "id": "a",
+          "text": "Margaret Atwood",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Anne Carson",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Alice Munro",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Michael Ondaatje",
+          "correct": false
+        }
       ]
     },
     {
@@ -322,11 +764,28 @@
       "category": "Muziek, film en tv",
       "question": "Welk computerspel van Rockstar Games verscheen op 19 november 2026, het eerste nieuwe deel in de hoofdreeks sinds 2013?",
       "timeLimit": 20,
+      "explanation": "Grand Theft Auto VI verscheen op 19 november 2026, het eerste nieuwe deel in de hoofdreeks sinds 2013.",
       "answers": [
-        { "id": "a", "text": "Red Dead Redemption 3", "correct": false },
-        { "id": "b", "text": "Grand Theft Auto VI", "correct": true },
-        { "id": "c", "text": "Bully 2", "correct": false },
-        { "id": "d", "text": "Max Payne 4", "correct": false }
+        {
+          "id": "a",
+          "text": "Red Dead Redemption 3",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Grand Theft Auto VI",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Bully 2",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Max Payne 4",
+          "correct": false
+        }
       ]
     },
     {
@@ -334,11 +793,28 @@
       "category": "De wereld",
       "question": "Welke president werd op 3 januari 2026 bij een Amerikaanse militaire operatie in Venezuela gevangengenomen?",
       "timeLimit": 20,
+      "explanation": "Nicolás Maduro werd op 3 januari 2026 bij een Amerikaanse militaire operatie in Venezuela gevangengenomen.",
       "answers": [
-        { "id": "a", "text": "Nicolás Maduro", "correct": true },
-        { "id": "b", "text": "Juan Guaidó", "correct": false },
-        { "id": "c", "text": "Diosdado Cabello", "correct": false },
-        { "id": "d", "text": "Delcy Rodríguez", "correct": false }
+        {
+          "id": "a",
+          "text": "Nicolás Maduro",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Juan Guaidó",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Diosdado Cabello",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Delcy Rodríguez",
+          "correct": false
+        }
       ]
     },
     {
@@ -346,11 +822,28 @@
       "category": "De wereld",
       "question": "Welke oppositieleider won in april 2026 de Hongaarse verkiezingen en maakte een einde aan zestien jaar Orbán?",
       "timeLimit": 20,
+      "explanation": "Péter Magyar won in april 2026 de Hongaarse verkiezingen en maakte een einde aan zestien jaar Orbán.",
       "answers": [
-        { "id": "a", "text": "Péter Márki-Zay", "correct": false },
-        { "id": "b", "text": "Péter Magyar", "correct": true },
-        { "id": "c", "text": "Gergely Karácsony", "correct": false },
-        { "id": "d", "text": "Klára Dobrev", "correct": false }
+        {
+          "id": "a",
+          "text": "Péter Márki-Zay",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Péter Magyar",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Gergely Karácsony",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Klára Dobrev",
+          "correct": false
+        }
       ]
     },
     {
@@ -358,11 +851,28 @@
       "category": "De wereld",
       "question": "Wie volgde in juli 2026 Keir Starmer op als premier van het Verenigd Koninkrijk?",
       "timeLimit": 20,
+      "explanation": "Andy Burnham volgde in juli 2026 Keir Starmer op als premier van het Verenigd Koninkrijk.",
       "answers": [
-        { "id": "a", "text": "Wes Streeting", "correct": false },
-        { "id": "b", "text": "Angela Rayner", "correct": false },
-        { "id": "c", "text": "Andy Burnham", "correct": true },
-        { "id": "d", "text": "Rachel Reeves", "correct": false }
+        {
+          "id": "a",
+          "text": "Wes Streeting",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Angela Rayner",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Andy Burnham",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Rachel Reeves",
+          "correct": false
+        }
       ]
     },
     {
@@ -370,11 +880,28 @@
       "category": "De wereld",
       "question": "Welke president werd in oktober 2026 in Brazilië herkozen voor een vierde termijn?",
       "timeLimit": 20,
+      "explanation": "Lula da Silva werd in oktober 2026 in Brazilië herkozen voor een vierde termijn.",
       "answers": [
-        { "id": "a", "text": "Jair Bolsonaro", "correct": false },
-        { "id": "b", "text": "Lula da Silva", "correct": true },
-        { "id": "c", "text": "Fernando Haddad", "correct": false },
-        { "id": "d", "text": "Tarcísio de Freitas", "correct": false }
+        {
+          "id": "a",
+          "text": "Jair Bolsonaro",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Lula da Silva",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Fernando Haddad",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Tarcísio de Freitas",
+          "correct": false
+        }
       ]
     },
     {
@@ -382,11 +909,28 @@
       "category": "De wereld",
       "question": "Wie werd in maart 2026 geïnstalleerd als eerste vrouwelijke aartsbisschop van Canterbury?",
       "timeLimit": 20,
+      "explanation": "Sarah Mullally werd in maart 2026 geïnstalleerd als eerste vrouwelijke aartsbisschop van Canterbury.",
       "answers": [
-        { "id": "a", "text": "Sarah Mullally", "correct": true },
-        { "id": "b", "text": "Rose Hudson-Wilkin", "correct": false },
-        { "id": "c", "text": "Guli Francis-Dehqani", "correct": false },
-        { "id": "d", "text": "Libby Lane", "correct": false }
+        {
+          "id": "a",
+          "text": "Sarah Mullally",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Rose Hudson-Wilkin",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Guli Francis-Dehqani",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Libby Lane",
+          "correct": false
+        }
       ]
     },
     {
@@ -394,11 +938,28 @@
       "category": "De wereld",
       "question": "Wie werd in juni 2026 door de beursgang van SpaceX de eerste persoon met een vermogen van meer dan duizend miljard dollar?",
       "timeLimit": 20,
+      "explanation": "Elon Musk werd in juni 2026 door de beursgang van SpaceX de eerste persoon met een vermogen van meer dan duizend miljard dollar.",
       "answers": [
-        { "id": "a", "text": "Jeff Bezos", "correct": false },
-        { "id": "b", "text": "Elon Musk", "correct": true },
-        { "id": "c", "text": "Bernard Arnault", "correct": false },
-        { "id": "d", "text": "Mark Zuckerberg", "correct": false }
+        {
+          "id": "a",
+          "text": "Jeff Bezos",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Elon Musk",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Bernard Arnault",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Mark Zuckerberg",
+          "correct": false
+        }
       ]
     },
     {
@@ -406,11 +967,28 @@
       "category": "De wereld",
       "question": "Welke partij veroverde bij de Amerikaanse tussentijdse verkiezingen van november 2026 de meerderheid in zowel het Huis als de Senaat?",
       "timeLimit": 20,
+      "explanation": "De Democraten veroverden bij de Amerikaanse tussentijdse verkiezingen van november 2026 de meerderheid in zowel het Huis als de Senaat.",
       "answers": [
-        { "id": "a", "text": "De Republikeinen", "correct": false },
-        { "id": "b", "text": "De Democraten", "correct": true },
-        { "id": "c", "text": "De Libertariërs", "correct": false },
-        { "id": "d", "text": "Geen enkele partij", "correct": false }
+        {
+          "id": "a",
+          "text": "De Republikeinen",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "De Democraten",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "De Libertariërs",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Geen enkele partij",
+          "correct": false
+        }
       ]
     },
     {
@@ -418,11 +996,28 @@
       "category": "Wetenschap",
       "question": "Wat ving SpaceX op 14 november 2026 voor het eerst op met de armen van de lanceertoren?",
       "timeLimit": 25,
+      "explanation": "SpaceX ving op 14 november 2026 voor het eerst de bovenste trap van Starship op met de armen van de lanceertoren.",
       "answers": [
-        { "id": "a", "text": "De eerste trap van Falcon 9", "correct": false },
-        { "id": "b", "text": "De bovenste trap van Starship", "correct": true },
-        { "id": "c", "text": "Een Dragon-capsule", "correct": false },
-        { "id": "d", "text": "Een Starlink-satelliet", "correct": false }
+        {
+          "id": "a",
+          "text": "De eerste trap van Falcon 9",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "De bovenste trap van Starship",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Een Dragon-capsule",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Een Starlink-satelliet",
+          "correct": false
+        }
       ]
     },
     {
@@ -430,11 +1025,28 @@
       "category": "Wetenschap",
       "question": "Welke ruimtesonde bereikte in november 2026 als eerste door mensen gemaakt object een afstand van één lichtdag van de aarde?",
       "timeLimit": 20,
+      "explanation": "Voyager 1 bereikte in november 2026 als eerste door mensen gemaakt object een afstand van één lichtdag van de aarde.",
       "answers": [
-        { "id": "a", "text": "Voyager 2", "correct": false },
-        { "id": "b", "text": "New Horizons", "correct": false },
-        { "id": "c", "text": "Voyager 1", "correct": true },
-        { "id": "d", "text": "Pioneer 10", "correct": false }
+        {
+          "id": "a",
+          "text": "Voyager 2",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "New Horizons",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Voyager 1",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Pioneer 10",
+          "correct": false
+        }
       ]
     },
     {
@@ -442,11 +1054,28 @@
       "category": "Wetenschap",
       "question": "Van welke kerk in Barcelona, de hoogste kerk ter wereld, zegende paus Leo XIV in juni 2026 de nieuwe hoogste toren?",
       "timeLimit": 20,
+      "explanation": "Paus Leo XIV zegende in juni 2026 de nieuwe hoogste toren van de Sagrada Família, de hoogste kerk ter wereld.",
       "answers": [
-        { "id": "a", "text": "De Sagrada Família", "correct": true },
-        { "id": "b", "text": "De Kathedraal van Barcelona", "correct": false },
-        { "id": "c", "text": "Santa Maria del Mar", "correct": false },
-        { "id": "d", "text": "De Tibidabo-kerk", "correct": false }
+        {
+          "id": "a",
+          "text": "De Sagrada Família",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "De Kathedraal van Barcelona",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Santa Maria del Mar",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "De Tibidabo-kerk",
+          "correct": false
+        }
       ]
     },
     {
@@ -454,11 +1083,28 @@
       "category": "Wetenschap",
       "question": "Welke kaartprojectie, die Afrika op ware grootte toont, beval de Algemene Vergadering van de VN in september 2026 aan?",
       "timeLimit": 20,
+      "explanation": "De Algemene Vergadering van de VN beval in september 2026 de Equal Earth-projectie aan, die Afrika op ware grootte toont.",
       "answers": [
-        { "id": "a", "text": "De Mercatorprojectie", "correct": false },
-        { "id": "b", "text": "De Equal Earth-projectie", "correct": true },
-        { "id": "c", "text": "De Robinsonprojectie", "correct": false },
-        { "id": "d", "text": "De Winkel-tripelprojectie", "correct": false }
+        {
+          "id": "a",
+          "text": "De Mercatorprojectie",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "De Equal Earth-projectie",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "De Robinsonprojectie",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "De Winkel-tripelprojectie",
+          "correct": false
+        }
       ]
     },
     {
@@ -466,11 +1112,28 @@
       "category": "Wetenschap",
       "question": "In welk land leeft de tilcayokat, een nieuwe levende kattensoort die wetenschappers in 2026 voor het eerst in ruim honderd jaar beschreven?",
       "timeLimit": 20,
+      "explanation": "De tilcayokat leeft in Bolivia. Wetenschappers beschreven deze nieuwe levende kattensoort in 2026 voor het eerst in ruim honderd jaar.",
       "answers": [
-        { "id": "a", "text": "Peru", "correct": false },
-        { "id": "b", "text": "Bolivia", "correct": true },
-        { "id": "c", "text": "Ecuador", "correct": false },
-        { "id": "d", "text": "Colombia", "correct": false }
+        {
+          "id": "a",
+          "text": "Peru",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Bolivia",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Ecuador",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Colombia",
+          "correct": false
+        }
       ]
     },
     {
@@ -478,11 +1141,28 @@
       "category": "Wetenschap",
       "question": "Wat wordt vanaf mei 2027 niet meer aan de wereldtijd UTC toegevoegd, zo werd in oktober 2026 besloten?",
       "timeLimit": 20,
+      "explanation": "In oktober 2026 werd besloten dat vanaf mei 2027 geen schrikkelseconde meer aan de wereldtijd UTC wordt toegevoegd.",
       "answers": [
-        { "id": "a", "text": "De schrikkelseconde", "correct": true },
-        { "id": "b", "text": "De zomertijdcorrectie", "correct": false },
-        { "id": "c", "text": "De tijdzone-offset", "correct": false },
-        { "id": "d", "text": "De atoomklokcorrectie", "correct": false }
+        {
+          "id": "a",
+          "text": "De schrikkelseconde",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "De zomertijdcorrectie",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "De tijdzone-offset",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "De atoomklokcorrectie",
+          "correct": false
+        }
       ]
     }
   ]

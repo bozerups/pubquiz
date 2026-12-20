@@ -43,3 +43,7 @@ export function answeredPhrase(questionIndex: number) {
 export function waitingPhrase(questionIndex: number) {
   return pick(WAITING_PHRASES, questionIndex);
 }
+
+export const BONUS_INTRO_TITLE = "Bonusronde!";
+export const BONUS_INTRO_LINE = "De laatste vragen zijn extra lekker: goed antwoord, dubbele punten.";
+export const BONUS_BADGE = "Bonus · dubbele punten";

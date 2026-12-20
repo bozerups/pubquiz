@@ -53,6 +53,19 @@ export async function markReady(pin: string, playerId: string) {
   return parseResponse<PublicGameState>(response);
 }
 
+export async function reactToLeaderboard(
+  pin: string,
+  playerId: string,
+  value: "up" | "down",
+) {
+  const response = await fetch(`/api/games/${pin}/react`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ playerId, value }),
+  });
+  return parseResponse<PublicGameState>(response);
+}
+
 export async function submitAnswer(pin: string, playerId: string, answerId: string) {
   const response = await fetch(`/api/games/${pin}/answer`, {
     method: "POST",
@@ -95,7 +108,9 @@ export function subscribeToGame(
     onState(JSON.parse(event.data) as PublicGameState);
   };
   source.onerror = () => {
-    onError("Verbinding verbroken. Probeer de pagina te vernieuwen.");
+    if (source.readyState === EventSource.CLOSED) {
+      onError("Verbinding verbroken. Probeer de pagina te vernieuwen.");
+    }
   };
   return () => source.close();
 }
