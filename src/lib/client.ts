@@ -35,6 +35,15 @@ export async function setAvatar(pin: string, playerId: string, avatar: string) {
   return parseResponse<PublicGameState>(response);
 }
 
+export async function leaveGame(pin: string, playerId: string) {
+  const response = await fetch(`/api/games/${pin}/leave`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ playerId }),
+  });
+  return parseResponse<PublicGameState>(response);
+}
+
 export async function markReady(pin: string, playerId: string) {
   const response = await fetch(`/api/games/${pin}/ready`, {
     method: "POST",

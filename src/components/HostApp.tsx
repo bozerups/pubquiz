@@ -3,6 +3,8 @@
 import QRCode from "qrcode";
 import { ChangeEvent, useEffect, useMemo, useState } from "react";
 import { AnswerShape } from "@/components/AnswerShape";
+import { AwardsList } from "@/components/AwardsList";
+import { Confetti } from "@/components/Confetti";
 import { HostMenu } from "@/components/HostMenu";
 import { HostTimeline } from "@/components/HostTimeline";
 import { KickAvatar } from "@/components/KickAvatar";
@@ -111,6 +113,11 @@ export function HostApp() {
     return Math.max(0, Math.ceil((state.leaderboardEndsAt - now) / 1000));
   }, [now, state]);
 
+  const revealRemaining = useMemo(() => {
+    if (!state?.revealEndsAt || state.phase !== "reveal") return 0;
+    return Math.max(0, Math.ceil((state.revealEndsAt - now) / 1000));
+  }, [now, state]);
+
   const timeline = useMemo(() => {
     if (!state) return { endsAt: null, durationMs: 0 };
     if (state.phase === "countdown" && state.countdownEndsAt) {
@@ -121,6 +128,9 @@ export function HostApp() {
         endsAt: state.questionStartedAt + state.question.timeLimit * 1000,
         durationMs: state.question.timeLimit * 1000,
       };
+    }
+    if (state.phase === "reveal" && state.revealEndsAt) {
+      return { endsAt: state.revealEndsAt, durationMs: 5000 };
     }
     if (state.phase === "leaderboard" && state.leaderboardEndsAt) {
       return { endsAt: state.leaderboardEndsAt, durationMs: 5000 };
@@ -390,7 +400,12 @@ export function HostApp() {
 
       {state.phase === "reveal" && state.question ? (
         <section className="flex flex-1 flex-col">
-          <h2 className="mb-4 text-4xl font-black">{state.question.question}</h2>
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <h2 className="text-4xl font-black">{state.question.question}</h2>
+            {state.autoAdvance ? (
+              <p className="timer-pill rounded-full px-4 py-1 text-2xl font-black">{revealRemaining}</p>
+            ) : null}
+          </div>
           <div className="mb-4 grid gap-3 md:grid-cols-2">
             {state.question.answers.map((answer, index) => {
               const style = ANSWER_STYLES[index];
@@ -398,10 +413,11 @@ export function HostApp() {
                 <div
                   key={answer.id}
                   data-answer={index}
-                  className={`answer-tile flex items-center gap-4 rounded-2xl px-5 py-4 text-2xl font-black ${answer.correct ? "ring-4 ring-[var(--timer-bg)]" : "opacity-50"}`}
+                  className={`answer-tile flex items-center gap-4 rounded-2xl px-5 py-4 text-2xl font-black ${answer.correct ? "answer-correct" : "answer-wrong"}`}
                 >
                   <AnswerShape shape={style.shape} />
                   {answer.text}
+                  {answer.correct ? <span className="answer-correct-badge">Juist</span> : null}
                 </div>
               );
             })}
@@ -423,6 +439,12 @@ export function HostApp() {
                 </span>
               ))}
             </div>
+            {state.autoAdvance ? (
+              <p className="muted mb-3 font-bold">
+                Tussenstand over {revealRemaining}{" "}
+                {revealRemaining === 1 ? "seconde" : "seconden"}
+              </p>
+            ) : null}
             <button
               type="button"
               onClick={() => act("leaderboard")}
@@ -434,6 +456,8 @@ export function HostApp() {
           </div>
         </section>
       ) : null}
+
+      {state.phase === "finished" ? <Confetti /> : null}
 
       {state.phase === "leaderboard" || state.phase === "finished" ? (
         <section className="kahoot-card flex flex-1 flex-col rounded-3xl p-8">
@@ -447,6 +471,7 @@ export function HostApp() {
               </p>
             ) : null}
           </div>
+          {state.phase === "finished" ? <AwardsList awards={state.awards ?? []} /> : null}
           <LeaderboardList
             key={`${state.phase}-${state.question?.index ?? "end"}`}
             players={state.players}

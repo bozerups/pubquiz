@@ -1,18 +1,26 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { AnimalAvatar } from "@/components/AnimalAvatar";
 import { AnswerShape } from "@/components/AnswerShape";
 import { AvatarPicker } from "@/components/AvatarPicker";
+import { AwardsList } from "@/components/AwardsList";
+import { Confetti } from "@/components/Confetti";
 import { LeaderboardList } from "@/components/LeaderboardList";
-import { MuteButton } from "@/components/MuteButton";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { PinSwitcher } from "@/components/PinSwitcher";
+import { PlayerMenu } from "@/components/PlayerMenu";
 import { useTheme } from "@/components/ThemeProvider";
-import { joinGame, markReady, setAvatar, submitAnswer, subscribeToGame } from "@/lib/client";
+import { joinGame, leaveGame, markReady, setAvatar, submitAnswer, subscribeToGame } from "@/lib/client";
 import { DEFAULT_AVATAR, isAvatarId, type AvatarId } from "@/lib/avatars";
 import { sounds, unlockAudio } from "@/lib/sounds";
 import { answeredPhrase, countdownPhrase, waitingPhrase } from "@/lib/phrases";
 import { ANSWER_STYLES, type PublicGameState } from "@/lib/types";
+
+const JOIN_DRAFT_KEY = "pubquiz-join-draft";
+
+function saveJoinDraft(name: string, avatar: AvatarId) {
+  sessionStorage.setItem(JOIN_DRAFT_KEY, JSON.stringify({ name, avatar }));
+}
 
 export function PlayApp({ pin }: { pin: string }) {
   const storageKey = `pubquiz-player-${pin}`;
@@ -23,10 +31,35 @@ export function PlayApp({ pin }: { pin: string }) {
   const [error, setError] = useState("");
   const [joining, setJoining] = useState(false);
   const [now, setNow] = useState(0);
+  const [pinMissing, setPinMissing] = useState(false);
+  const [sessionPin, setSessionPin] = useState(pin);
+  const leavingRef = useRef(false);
   const { setTheme } = useTheme();
+
+  if (pin !== sessionPin) {
+    setSessionPin(pin);
+    setPlayerId(null);
+    setState(null);
+    setError("");
+    setJoining(false);
+    setPinMissing(false);
+  }
+
+  useEffect(() => {
+    leavingRef.current = false;
+  }, [pin]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
+      const draftRaw = sessionStorage.getItem(JOIN_DRAFT_KEY);
+      if (draftRaw) {
+        const draft = JSON.parse(draftRaw) as { name?: string; avatar?: string };
+        if (draft.name) setName(draft.name.slice(0, 16));
+        if (draft.avatar && isAvatarId(draft.avatar)) {
+          setAvatarChoice(draft.avatar);
+          return;
+        }
+      }
       const savedAvatar = localStorage.getItem("pubquiz-avatar");
       if (savedAvatar && isAvatarId(savedAvatar)) setAvatarChoice(savedAvatar);
     });
@@ -34,11 +67,27 @@ export function PlayApp({ pin }: { pin: string }) {
   }, []);
 
   useEffect(() => {
+    if (playerId) return;
+    let cancelled = false;
+    fetch(`/api/games/${pin}?role=player`)
+      .then((response) => {
+        if (!cancelled) setPinMissing(!response.ok);
+      })
+      .catch(() => {
+        if (!cancelled) setPinMissing(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [pin, playerId]);
+
+  useEffect(() => {
     const saved = localStorage.getItem(storageKey);
     if (!saved) return;
     const parsed = JSON.parse(saved) as { playerId: string; name: string; avatar?: string };
     joinGame(pin, parsed.name, parsed.playerId, parsed.avatar)
       .then((result) => {
+        leavingRef.current = false;
         setPlayerId(result.playerId);
         setState(result.state);
         if (result.state.you?.avatar && isAvatarId(result.state.you.avatar)) {
@@ -54,7 +103,7 @@ export function PlayApp({ pin }: { pin: string }) {
   }, [pin, playerId]);
 
   useEffect(() => {
-    if (!playerId || !state || state.you) return;
+    if (leavingRef.current || !playerId || !state || state.you) return;
     localStorage.removeItem(storageKey);
     setPlayerId(null);
     setState(null);
@@ -100,6 +149,8 @@ export function PlayApp({ pin }: { pin: string }) {
         JSON.stringify({ playerId: result.playerId, name: name.trim(), avatar }),
       );
       localStorage.setItem("pubquiz-avatar", avatar);
+      sessionStorage.removeItem(JOIN_DRAFT_KEY);
+      leavingRef.current = false;
       setPlayerId(result.playerId);
       setState(result.state);
       sounds.join();
@@ -113,6 +164,31 @@ export function PlayApp({ pin }: { pin: string }) {
   async function onJoin(event: FormEvent) {
     event.preventDefault();
     await joinLobby();
+  }
+
+  async function leaveCurrentGame() {
+    const leaveName = (state?.you?.name ?? name).slice(0, 16);
+    const leaveAvatar = isAvatarId(state?.you?.avatar ?? "")
+      ? (state!.you!.avatar as AvatarId)
+      : avatar;
+    saveJoinDraft(leaveName, leaveAvatar);
+    if (leaveName) setName(leaveName);
+    setAvatarChoice(leaveAvatar);
+    if (!playerId) return;
+    leavingRef.current = true;
+    try {
+      await leaveGame(pin, playerId);
+    } catch {
+      // Still leave the local session if the server leave fails.
+    }
+    localStorage.removeItem(storageKey);
+  }
+
+  async function onLeaveGame() {
+    await leaveCurrentGame();
+    setPlayerId(null);
+    setState(null);
+    setError("");
   }
 
   async function onPickAvatar(next: AvatarId) {
@@ -157,22 +233,38 @@ export function PlayApp({ pin }: { pin: string }) {
   if (!playerId || !state) {
     return (
       <main className="mx-auto flex min-h-full w-full max-w-md flex-1 flex-col justify-center px-6 py-10">
-        <div className="mb-6 flex items-center justify-between gap-2">
-          <p className="display text-2xl font-black">Pincode {pin}</p>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <MuteButton />
-          </div>
+        <div className="mb-6 flex items-start justify-between gap-2">
+          <PinSwitcher
+            pin={pin}
+            startEditing={pinMissing}
+            notice={pinMissing ? "Deze pincode bestaat niet" : ""}
+            onBeforeChange={() => saveJoinDraft(name, avatar)}
+          />
+          <PlayerMenu
+            pin={pin}
+            allowThemeToggle
+            onBeforePinChange={() => saveJoinDraft(name, avatar)}
+          />
         </div>
         <form onSubmit={onJoin} className="kahoot-card space-y-4 rounded-3xl p-6">
           <h1 className="text-3xl font-black">Kies je naam</h1>
           <input
             value={name}
-            onChange={(event) => setName(event.target.value.slice(0, 16))}
+            onChange={(event) => {
+              const next = event.target.value.slice(0, 16);
+              setName(next);
+              saveJoinDraft(next, avatar);
+            }}
             placeholder="Bijvoorbeeld Sam"
             className="field h-14 w-full rounded-2xl px-4 text-xl font-black outline-none"
           />
-          <AvatarPicker value={avatar} onChange={setAvatarChoice} />
+          <AvatarPicker
+            value={avatar}
+            onChange={(next) => {
+              setAvatarChoice(next);
+              saveJoinDraft(name, next);
+            }}
+          />
           {error ? <p className="warn font-bold">{error}</p> : null}
           <button
             type="button"
@@ -197,7 +289,12 @@ export function PlayApp({ pin }: { pin: string }) {
             <p className="text-xl font-black">{state.you?.score ?? 0} punten</p>
           </div>
         </div>
-        <MuteButton />
+        <PlayerMenu
+          pin={pin}
+          inGame
+          onBeforePinChange={leaveCurrentGame}
+          onLeaveGame={onLeaveGame}
+        />
       </header>
       {error ? <p className="warn mb-3 font-bold">{error}</p> : null}
 
@@ -250,7 +347,14 @@ export function PlayApp({ pin }: { pin: string }) {
             <p className="timer-pill rounded-full px-3 py-1 font-black">{remaining}</p>
           </div>
           <p className="mb-4 text-lg font-bold">{state.question.question}</p>
-          {state.you?.answered ? (
+          {state.you?.canAnswer === false ? (
+            <div className="kahoot-card flex flex-1 items-center justify-center rounded-3xl p-8 text-center">
+              <div>
+                <p className="text-3xl font-black">Deze vraag kun je niet meer beantwoorden</p>
+                <p className="muted mt-3 text-lg">Wacht op de volgende vraag.</p>
+              </div>
+            </div>
+          ) : state.you?.answered ? (
             <div className="kahoot-card flex flex-1 items-center justify-center rounded-3xl p-8 text-center">
               <p className="text-3xl font-black">{answeredPhrase(state.question?.index ?? 0)}</p>
             </div>
@@ -283,6 +387,8 @@ export function PlayApp({ pin }: { pin: string }) {
         </section>
       ) : null}
 
+      {state.phase === "finished" ? <Confetti /> : null}
+
       {state.phase === "leaderboard" || state.phase === "finished" ? (
         <section className="kahoot-card flex flex-1 flex-col rounded-3xl p-6">
           {state.phase === "leaderboard" ? (
@@ -303,6 +409,9 @@ export function PlayApp({ pin }: { pin: string }) {
               </p>
             ) : null}
           </div>
+          {state.phase === "finished" ? (
+            <AwardsList awards={state.awards ?? []} compact />
+          ) : null}
           <LeaderboardList
             key={`${state.phase}-${state.question?.index ?? "end"}`}
             players={state.players}

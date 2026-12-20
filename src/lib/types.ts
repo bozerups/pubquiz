@@ -58,6 +58,20 @@ export type PublicPlayer = {
   rank: number;
 };
 
+export type PublicAwardWinner = {
+  id: string;
+  name: string;
+  avatar: string;
+};
+
+export type PublicAward = {
+  id: string;
+  title: string;
+  line: string;
+  detail: string;
+  winners: PublicAwardWinner[];
+};
+
 export type PublicGameState = {
   pin: string;
   phase: GamePhase;
@@ -70,7 +84,9 @@ export type PublicGameState = {
   questionStartedAt: number | null;
   countdownEndsAt: number | null;
   autoAdvance: boolean;
+  revealEndsAt: number | null;
   leaderboardEndsAt: number | null;
+  awards: PublicAward[];
   serverNow: number;
     you?: {
     id: string;
@@ -79,6 +95,7 @@ export type PublicGameState = {
     score: number;
     ready: boolean;
     answered: boolean;
+    canAnswer: boolean;
     selectedAnswerId: string | null;
     lastCorrect: boolean | null;
     lastPoints: number;

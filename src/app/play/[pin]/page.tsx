@@ -7,7 +7,7 @@ export function generateStaticParams() {
 
 async function PlayLoader({ params }: { params: Promise<{ pin: string }> }) {
   const { pin } = await params;
-  return <PlayApp pin={pin} />;
+  return <PlayApp key={pin} pin={pin} />;
 }
 
 export default function PlayPinPage({

@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
+import { buildAwards } from "./awards";
 import { DEFAULT_AVATAR, parseAvatar, type AvatarId } from "./avatars";
 import { parseTheme, type ThemeId } from "./theme";
 import type {
@@ -17,6 +18,12 @@ type Player = {
   ready: boolean;
   lastCorrect: boolean | null;
   lastPoints: number;
+  skipQuestionIndex: number | null;
+  correctCount: number;
+  wrongCount: number;
+  fastestCorrectMs: number | null;
+  currentStreak: number;
+  longestStreak: number;
 };
 
 type SubmittedAnswer = {
@@ -32,11 +39,13 @@ type Game = {
   quiz: Quiz;
   phase: GamePhase;
   players: Map<string, Player>;
+  departed: Map<string, Player>;
   questionIndex: number;
   questionStartedAt: number | null;
   countdownEndsAt: number | null;
   autoAdvance: boolean;
   theme: ThemeId;
+  revealEndsAt: number | null;
   leaderboardEndsAt: number | null;
   answers: Map<string, SubmittedAnswer>;
   listeners: Map<string, Listener>;
@@ -66,6 +75,63 @@ function currentQuestion(game: Game) {
   return game.quiz.questions[game.questionIndex] ?? null;
 }
 
+function emptyStats() {
+  return {
+    correctCount: 0,
+    wrongCount: 0,
+    fastestCorrectMs: null as number | null,
+    currentStreak: 0,
+    longestStreak: 0,
+  };
+}
+
+function ensurePlayerStats(player: Player) {
+  player.correctCount ??= 0;
+  player.wrongCount ??= 0;
+  player.fastestCorrectMs ??= null;
+  player.currentStreak ??= 0;
+  player.longestStreak ??= 0;
+}
+
+function resetPlayerStats(player: Player) {
+  Object.assign(player, emptyStats());
+}
+
+function recordCorrect(player: Player, elapsedMs: number) {
+  ensurePlayerStats(player);
+  player.correctCount += 1;
+  player.currentStreak += 1;
+  player.longestStreak = Math.max(player.longestStreak, player.currentStreak);
+  player.fastestCorrectMs =
+    player.fastestCorrectMs == null ? elapsedMs : Math.min(player.fastestCorrectMs, elapsedMs);
+}
+
+function recordMiss(player: Player) {
+  ensurePlayerStats(player);
+  player.wrongCount += 1;
+  player.currentStreak = 0;
+}
+
+function awardsFor(game: Game) {
+  if (game.phase !== "finished") return [];
+  return buildAwards(
+    [...game.players.values()].map((player) => {
+      ensurePlayerStats(player);
+      return {
+        id: player.id,
+        name: player.name,
+        avatar: player.avatar ?? DEFAULT_AVATAR,
+        score: player.score,
+        correctCount: player.correctCount,
+        wrongCount: player.wrongCount,
+        fastestCorrectMs: player.fastestCorrectMs,
+        longestStreak: player.longestStreak,
+      };
+    }),
+    game.quiz.questions.length,
+  );
+}
+
 function visibleScore(player: Player, hideRoundResult: boolean) {
   return hideRoundResult ? player.score - player.lastPoints : player.score;
 }
@@ -83,7 +149,7 @@ function rankedPlayers(game: Game, hideRoundResult = false): PublicPlayer[] {
       avatar: player.avatar ?? DEFAULT_AVATAR,
       score: visibleScore(player, hideRoundResult),
       ready: player.ready,
-      answered: game.answers.has(player.id),
+      answered: game.answers.has(player.id) || !canAnswerQuestion(game, player),
       lastCorrect: hideRoundResult ? null : player.lastCorrect,
       lastPoints: hideRoundResult ? 0 : player.lastPoints,
       rank: index + 1,
@@ -132,7 +198,9 @@ function snapshot(game: Game, viewer?: { role: "host" | "player"; playerId?: str
     questionStartedAt: game.questionStartedAt,
     countdownEndsAt: game.countdownEndsAt,
     autoAdvance: game.autoAdvance,
+    revealEndsAt: game.revealEndsAt ?? null,
     leaderboardEndsAt: game.leaderboardEndsAt,
+    awards: awardsFor(game),
     serverNow: Date.now(),
     you: youPublic
       ? {
@@ -141,7 +209,8 @@ function snapshot(game: Game, viewer?: { role: "host" | "player"; playerId?: str
           avatar: youPublic.avatar,
           score: youPublic.score,
           ready: youPublic.ready,
-          answered: youPublic.answered,
+          answered: game.answers.has(youPublic.id),
+          canAnswer: youPlayer ? canAnswerQuestion(game, youPlayer) : false,
           selectedAnswerId: game.answers.get(youPublic.id)?.answerId ?? null,
           lastCorrect: youPublic.lastCorrect,
           lastPoints: youPublic.lastPoints,
@@ -191,6 +260,7 @@ function beginCountdown(game: Game) {
   clearTimer(game);
   game.phase = "countdown";
   game.countdownEndsAt = Date.now() + 3000;
+  game.revealEndsAt = null;
   game.leaderboardEndsAt = null;
   game.questionStartedAt = null;
   game.answers = new Map();
@@ -211,14 +281,23 @@ function beginQuestion(game: Game) {
   clearTimer(game);
   game.phase = "question";
   game.countdownEndsAt = null;
+  game.revealEndsAt = null;
   game.questionStartedAt = Date.now();
   game.answers = new Map();
+  for (const player of game.players.values()) {
+    player.skipQuestionIndex = null;
+  }
   emit(game);
   game.timer = setTimeout(() => revealQuestion(game), question.timeLimit * 1000);
 }
 
+function canAnswerQuestion(game: Game, player: Player) {
+  return player.skipQuestionIndex !== game.questionIndex;
+}
+
 function allPlayersAnswered(game: Game) {
-  return game.players.size > 0 && game.answers.size >= game.players.size;
+  const waiting = [...game.players.values()].filter((player) => canAnswerQuestion(game, player));
+  return waiting.length > 0 && waiting.every((player) => game.answers.has(player.id));
 }
 
 function advanceFromLeaderboard(game: Game) {
@@ -231,14 +310,25 @@ function advanceFromLeaderboard(game: Game) {
   beginCountdown(game);
 }
 
+const REVEAL_MS = 5000;
+const LEADERBOARD_MS = 5000;
+
+function scheduleRevealAdvance(game: Game) {
+  clearTimer(game);
+  game.revealEndsAt = Date.now() + REVEAL_MS;
+  emit(game);
+  game.timer = setTimeout(() => showLeaderboard(game), REVEAL_MS);
+}
+
 function showLeaderboard(game: Game) {
   if (game.phase !== "reveal" && game.phase !== "leaderboard") return;
   clearTimer(game);
   game.phase = "leaderboard";
+  game.revealEndsAt = null;
   if (game.autoAdvance) {
-    game.leaderboardEndsAt = Date.now() + 5000;
+    game.leaderboardEndsAt = Date.now() + LEADERBOARD_MS;
     emit(game);
-    game.timer = setTimeout(() => advanceFromLeaderboard(game), 5000);
+    game.timer = setTimeout(() => advanceFromLeaderboard(game), LEADERBOARD_MS);
     return;
   }
   game.leaderboardEndsAt = null;
@@ -258,21 +348,26 @@ function revealQuestion(game: Game) {
     if (!submitted) {
       player.lastCorrect = false;
       player.lastPoints = 0;
+      recordMiss(player);
       continue;
     }
     const chosen = question.answers.find((answer) => answer.id === submitted.answerId);
     const correct = Boolean(chosen?.correct);
-    const points = scoreFor(submitted.at - started, question.timeLimit, correct);
+    const elapsedMs = submitted.at - started;
+    const points = scoreFor(elapsedMs, question.timeLimit, correct);
     player.lastCorrect = correct;
     player.lastPoints = points;
     player.score += points;
+    if (correct) recordCorrect(player, elapsedMs);
+    else recordMiss(player);
   }
 
-  if (game.autoAdvance && allPlayersAnswered(game)) {
-    showLeaderboard(game);
+  if (game.autoAdvance) {
+    scheduleRevealAdvance(game);
     return;
   }
 
+  game.revealEndsAt = null;
   emit(game);
 }
 
@@ -280,6 +375,7 @@ function finishGame(game: Game) {
   clearTimer(game);
   game.phase = "finished";
   game.countdownEndsAt = null;
+  game.revealEndsAt = null;
   game.leaderboardEndsAt = null;
   emit(game);
 }
@@ -290,13 +386,17 @@ function restartGame(game: Game) {
   game.questionIndex = 0;
   game.questionStartedAt = null;
   game.countdownEndsAt = null;
+  game.revealEndsAt = null;
   game.leaderboardEndsAt = null;
   game.answers = new Map();
+  game.departed = new Map();
   for (const player of game.players.values()) {
     player.score = 0;
     player.ready = false;
     player.lastCorrect = null;
     player.lastPoints = 0;
+    player.skipQuestionIndex = null;
+    resetPlayerStats(player);
   }
   emit(game);
 }
@@ -310,11 +410,13 @@ export function createGame(quiz: Quiz, theme?: unknown) {
     quiz,
     phase: "lobby",
     players: new Map(),
+    departed: new Map(),
     questionIndex: 0,
     questionStartedAt: null,
     countdownEndsAt: null,
     autoAdvance: false,
     theme: parseTheme(theme),
+    revealEndsAt: null,
     leaderboardEndsAt: null,
     answers: new Map(),
     listeners: new Map(),
@@ -330,6 +432,22 @@ export function getGameState(pin: string, viewer?: { role: "host" | "player"; pl
   return snapshot(game, viewer);
 }
 
+function departedPlayers(game: Game) {
+  if (!game.departed) game.departed = new Map();
+  return game.departed;
+}
+
+function restoreDepartedPlayer(game: Game, player: Player, avatar?: string) {
+  departedPlayers(game).delete(player.name.toLowerCase());
+  ensurePlayerStats(player);
+  player.avatar = parseAvatar(avatar ?? player.avatar);
+  player.ready = game.phase !== "ready" ? player.ready : false;
+  player.skipQuestionIndex = game.phase === "question" ? game.questionIndex : null;
+  game.players.set(player.id, player);
+  emit(game);
+  return { playerId: player.id, state: snapshot(game, { role: "player", playerId: player.id }) };
+}
+
 export function joinGame(pin: string, name: string, existingPlayerId?: string, avatar?: string) {
   const game = requireGame(pin);
   const trimmed = name.trim().slice(0, 16);
@@ -341,14 +459,21 @@ export function joinGame(pin: string, name: string, existingPlayerId?: string, a
     return { playerId: player.id, state: snapshot(game, { role: "player", playerId: player.id }) };
   }
 
-  if (game.phase !== "lobby") {
-    throw new Error("De quiz is al begonnen");
-  }
-
   const taken = [...game.players.values()].some(
     (player) => player.name.toLowerCase() === trimmed.toLowerCase(),
   );
   if (taken) throw new Error("Deze naam is al in gebruik");
+
+  const returning = departedPlayers(game).get(trimmed.toLowerCase());
+  if (returning) {
+    if (game.players.size >= 50) throw new Error("De lobby is vol");
+    return restoreDepartedPlayer(game, returning, avatar);
+  }
+
+  if (game.phase !== "lobby") {
+    throw new Error("De quiz is al begonnen");
+  }
+
   if (game.players.size >= 50) throw new Error("De lobby is vol");
 
   const player: Player = {
@@ -359,6 +484,8 @@ export function joinGame(pin: string, name: string, existingPlayerId?: string, a
     ready: false,
     lastCorrect: null,
     lastPoints: 0,
+    skipQuestionIndex: null,
+    ...emptyStats(),
   };
   game.players.set(player.id, player);
   emit(game);
@@ -395,6 +522,9 @@ export function submitAnswer(pin: string, playerId: string, answerId: string) {
   if (game.phase !== "question") throw new Error("Er is nu geen vraag open");
   const player = game.players.get(playerId);
   if (!player) throw new Error("Speler niet gevonden");
+  if (!canAnswerQuestion(game, player)) {
+    throw new Error("Je kunt deze vraag niet meer beantwoorden");
+  }
   if (game.answers.has(playerId)) throw new Error("Je hebt al geantwoord");
 
   const question = currentQuestion(game);
@@ -412,10 +542,15 @@ export function submitAnswer(pin: string, playerId: string, answerId: string) {
   return snapshot(game, { role: "player", playerId });
 }
 
-function kickPlayer(game: Game, playerId: string) {
-  if (!game.players.has(playerId)) throw new Error("Speler niet gevonden");
+function removePlayer(game: Game, playerId: string, allowRejoin = false) {
+  const player = game.players.get(playerId);
+  if (!player) throw new Error("Speler niet gevonden");
   game.players.delete(playerId);
   game.answers.delete(playerId);
+  if (allowRejoin) {
+    player.skipQuestionIndex = null;
+    departedPlayers(game).set(player.name.toLowerCase(), player);
+  }
 
   if (game.phase === "ready") {
     const everyoneReady =
@@ -476,13 +611,17 @@ export function hostAction(
     restartGame(game);
   } else if (action === "kick") {
     if (!playerId) throw new Error("Kies een speler om te kicken");
-    kickPlayer(game, playerId);
+    removePlayer(game, playerId, false);
   } else if (action === "autoAdvance") {
     game.autoAdvance = Boolean(autoAdvance);
-    if (game.autoAdvance && game.phase === "reveal" && allPlayersAnswered(game)) {
-      showLeaderboard(game);
+    if (game.autoAdvance && game.phase === "reveal") {
+      scheduleRevealAdvance(game);
     } else if (game.autoAdvance && game.phase === "leaderboard" && !game.leaderboardEndsAt) {
       showLeaderboard(game);
+    } else if (!game.autoAdvance && game.phase === "reveal") {
+      clearTimer(game);
+      game.revealEndsAt = null;
+      emit(game);
     } else if (!game.autoAdvance && game.phase === "leaderboard") {
       clearTimer(game);
       game.leaderboardEndsAt = null;
@@ -498,6 +637,15 @@ export function hostAction(
   }
 
   return snapshot(game, { role: "host" });
+}
+
+export function leaveGame(pin: string, playerId: string) {
+  const game = requireGame(pin);
+  if (!game.players.has(playerId)) {
+    return snapshot(game, { role: "player", playerId });
+  }
+  removePlayer(game, playerId, true);
+  return snapshot(game, { role: "player" });
 }
 
 export function subscribe(
