@@ -2,11 +2,13 @@
 
 import QRCode from "qrcode";
 import { ChangeEvent, useEffect, useMemo, useState } from "react";
-import { AnimalAvatar } from "@/components/AnimalAvatar";
 import { AnswerShape } from "@/components/AnswerShape";
 import { HostMenu } from "@/components/HostMenu";
+import { HostTimeline } from "@/components/HostTimeline";
+import { KickAvatar } from "@/components/KickAvatar";
 import { LeaderboardList } from "@/components/LeaderboardList";
 import { createGame, fetchNetwork, hostAction, subscribeToGame } from "@/lib/client";
+import { startLoungeMusic, stopLoungeMusic } from "@/lib/music";
 import { parseQuiz, parseQuizJson } from "@/lib/quiz";
 import { sounds, unlockAudio } from "@/lib/sounds";
 import { countdownPhrase } from "@/lib/phrases";
@@ -77,6 +79,17 @@ export function HostApp() {
     if (state?.phase === "finished") sounds.podium();
   }, [state?.phase]);
 
+  useEffect(() => {
+    const startMusic = () => {
+      void startLoungeMusic();
+    };
+    window.addEventListener("pointerdown", startMusic);
+    return () => {
+      window.removeEventListener("pointerdown", startMusic);
+      stopLoungeMusic();
+    };
+  }, []);
+
   const remaining = useMemo(() => {
     if (!state?.question || !state.questionStartedAt || state.phase !== "question") return 0;
     const elapsed = (now - state.questionStartedAt) / 1000;
@@ -88,11 +101,29 @@ export function HostApp() {
     return Math.max(0, Math.ceil((state.leaderboardEndsAt - now) / 1000));
   }, [now, state]);
 
+  const timeline = useMemo(() => {
+    if (!state) return { endsAt: null, durationMs: 0 };
+    if (state.phase === "countdown" && state.countdownEndsAt) {
+      return { endsAt: state.countdownEndsAt, durationMs: 3000 };
+    }
+    if (state.phase === "question" && state.question && state.questionStartedAt) {
+      return {
+        endsAt: state.questionStartedAt + state.question.timeLimit * 1000,
+        durationMs: state.question.timeLimit * 1000,
+      };
+    }
+    if (state.phase === "leaderboard" && state.leaderboardEndsAt) {
+      return { endsAt: state.leaderboardEndsAt, durationMs: 5000 };
+    }
+    return { endsAt: null, durationMs: 0 };
+  }, [state]);
+
   async function startHosting() {
     if (!quiz) return;
     await unlockAudio();
     setError("");
     try {
+      await startLoungeMusic();
       const created = await createGame(quiz);
       const next = { pin: created.pin, hostToken: created.hostToken };
       sessionStorage.setItem(HOST_KEY, JSON.stringify(next));
@@ -193,6 +224,7 @@ export function HostApp() {
 
   return (
     <main className="mx-auto flex min-h-full w-full max-w-6xl flex-1 flex-col px-6 py-6 pb-8">
+      <HostTimeline endsAt={timeline.endsAt} durationMs={timeline.durationMs} />
       <header className="mb-6 flex items-center justify-between gap-4">
         <div>
           <p className="text-sm font-bold uppercase tracking-wide text-white/70">{state.quizTitle}</p>
@@ -237,18 +269,15 @@ export function HostApp() {
               {state.players.map((player) => (
                 <span
                   key={player.id}
-                  className="flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-2 font-black text-[#46178f]"
+                  className="flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 font-black text-[#46178f]"
                 >
-                  <AnimalAvatar id={player.avatar} className="h-10 w-10" />
+                  <KickAvatar
+                    avatar={player.avatar}
+                    name={player.name}
+                    className="h-10 w-10"
+                    onKick={() => kick(player.id, player.name)}
+                  />
                   {player.name}
-                  <button
-                    type="button"
-                    aria-label={`${player.name} kicken`}
-                    onClick={() => kick(player.id, player.name)}
-                    className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#e21b3c] text-lg text-white"
-                  >
-                    ×
-                  </button>
                 </span>
               ))}
             </div>
@@ -267,18 +296,15 @@ export function HostApp() {
             {state.players.map((player) => (
               <span
                 key={player.id}
-                className={`flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-2 font-black ${player.ready ? "bg-[#26890c]" : "bg-white/20"}`}
+                className={`flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 font-black ${player.ready ? "bg-[#26890c]" : "bg-white/20"}`}
               >
-                <AnimalAvatar id={player.avatar} className="h-10 w-10" />
+                <KickAvatar
+                  avatar={player.avatar}
+                  name={player.name}
+                  className="h-10 w-10"
+                  onKick={() => kick(player.id, player.name)}
+                />
                 {player.name} {player.ready ? "✓" : ""}
-                <button
-                  type="button"
-                  aria-label={`${player.name} kicken`}
-                  onClick={() => kick(player.id, player.name)}
-                  className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#e21b3c] text-lg text-white"
-                >
-                  ×
-                </button>
               </span>
             ))}
           </div>
@@ -331,16 +357,13 @@ export function HostApp() {
                 key={player.id}
                 className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-2 text-sm font-black ${player.answered ? "bg-[#26890c]" : "bg-white/15"}`}
               >
-                <AnimalAvatar id={player.avatar} className="h-8 w-8" />
+                <KickAvatar
+                  avatar={player.avatar}
+                  name={player.name}
+                  className="h-8 w-8"
+                  onKick={() => kick(player.id, player.name)}
+                />
                 {player.name}
-                <button
-                  type="button"
-                  aria-label={`${player.name} kicken`}
-                  onClick={() => kick(player.id, player.name)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e21b3c] text-white"
-                >
-                  ×
-                </button>
               </span>
             ))}
           </div>
@@ -373,16 +396,13 @@ export function HostApp() {
                   key={player.id}
                   className="flex items-center gap-2 rounded-full bg-white/15 py-1 pl-1 pr-2 text-sm font-black"
                 >
-                  <AnimalAvatar id={player.avatar} className="h-8 w-8" />
+                  <KickAvatar
+                    avatar={player.avatar}
+                    name={player.name}
+                    className="h-8 w-8"
+                    onKick={() => kick(player.id, player.name)}
+                  />
                   {player.name}
-                  <button
-                    type="button"
-                    aria-label={`${player.name} kicken`}
-                    onClick={() => kick(player.id, player.name)}
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e21b3c] text-white"
-                  >
-                    ×
-                  </button>
                 </span>
               ))}
             </div>

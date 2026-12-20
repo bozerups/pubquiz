@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isMusicMuted, loadMusicPreference, setMusicMuted, startLoungeMusic } from "@/lib/music";
 import { isMuted, setMuted, unlockAudio } from "@/lib/sounds";
 
 type HostMenuProps = {
@@ -20,7 +21,16 @@ export function HostMenu({
 }: HostMenuProps) {
   const [open, setOpen] = useState(false);
   const [muted, setMutedState] = useState(false);
+  const [musicMuted, setMusicMutedState] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setMutedState(isMuted());
+      setMusicMutedState(loadMusicPreference());
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -61,6 +71,20 @@ export function HostMenu({
             }}
           >
             {muted ? "Geluid aanzetten" : "Geluid uitzetten"}
+          </button>
+
+          <button
+            type="button"
+            className="flex w-full rounded-xl px-3 py-3 text-left font-black hover:bg-[#46178f]/10"
+            onClick={async () => {
+              await unlockAudio();
+              const next = !isMusicMuted();
+              setMusicMuted(next);
+              setMusicMutedState(next);
+              if (!next) await startLoungeMusic();
+            }}
+          >
+            {musicMuted ? "Muziek aanzetten" : "Muziek uitzetten"}
           </button>
 
           {canToggleAutoAdvance ? (

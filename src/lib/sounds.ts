@@ -19,6 +19,10 @@ export function isMuted() {
   return muted;
 }
 
+export function getAudioContext() {
+  return audio();
+}
+
 export async function unlockAudio() {
   const context = audio();
   if (context?.state === "suspended") {

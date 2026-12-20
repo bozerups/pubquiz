@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimalAvatar } from "@/components/AnimalAvatar";
+import { KickAvatar } from "@/components/KickAvatar";
 import type { PublicPlayer } from "@/lib/types";
 
 type LeaderboardListProps = {
@@ -112,26 +113,23 @@ export function LeaderboardList({ players, compact = false, youId, onKick }: Lea
             }`}
           >
             <span className={`flex items-center ${compact ? "gap-2" : "gap-3"}`}>
-              <AnimalAvatar id={player.avatar} className={compact ? "h-9 w-9" : "h-11 w-11"} />
+              {onKick ? (
+                <KickAvatar
+                  avatar={player.avatar}
+                  name={player.name}
+                  className={compact ? "h-9 w-9" : "h-11 w-11"}
+                  onKick={() => onKick(player.id, player.name)}
+                />
+              ) : (
+                <AnimalAvatar id={player.avatar} className={compact ? "h-9 w-9" : "h-11 w-11"} />
+              )}
               <span>
                 {player.rank}. {player.name}
               </span>
               {climbed > 0 ? <span className="text-[#7CDB5A]">▲ {climbed}</span> : null}
               {climbed < 0 ? <span className="text-[#ff8aa0]">▼ {Math.abs(climbed)}</span> : null}
             </span>
-            <span className="flex items-center gap-3">
-              {player.score}
-              {onKick ? (
-                <button
-                  type="button"
-                  aria-label={`${player.name} kicken`}
-                  onClick={() => onKick(player.id, player.name)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#e21b3c] text-lg text-white"
-                >
-                  ×
-                </button>
-              ) : null}
-            </span>
+            <span>{player.score}</span>
           </li>
         );
       })}
