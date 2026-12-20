@@ -27,7 +27,6 @@ export function PlayerMenu({
 }: PlayerMenuProps) {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
-  const menuRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [muted, setMutedState] = useState(false);
@@ -54,19 +53,6 @@ export function PlayerMenu({
     });
     return () => cancelAnimationFrame(frame);
   }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    function onPointerDown(event: PointerEvent) {
-      if (!menuRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-        setSwitchingPin(false);
-        setError("");
-      }
-    }
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [open]);
 
   useEffect(() => {
     if (!switchingPin) return;
@@ -130,8 +116,22 @@ export function PlayerMenu({
     }
   }
 
+  function closeMenu() {
+    setOpen(false);
+    setSwitchingPin(false);
+    setError("");
+  }
+
   return (
-    <div ref={menuRef} className="relative">
+    <div className="relative z-30">
+      {open ? (
+        <button
+          type="button"
+          aria-label="Menu sluiten"
+          className="fixed inset-0 z-10 cursor-default bg-transparent"
+          onClick={closeMenu}
+        />
+      ) : null}
       <button
         type="button"
         aria-label="Menu"
@@ -141,7 +141,7 @@ export function PlayerMenu({
           setSwitchingPin(false);
           setError("");
         }}
-        className="menu-btn flex h-11 w-11 items-center justify-center rounded-full"
+        className="menu-btn relative z-20 flex h-11 w-11 items-center justify-center rounded-full"
       >
         <span className="flex flex-col gap-1.5">
           <span className="block h-0.5 w-5 rounded-full" />

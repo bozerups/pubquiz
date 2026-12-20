@@ -1,7 +1,7 @@
 {
   "id": "luchtig",
   "title": "Luchtige quiz",
-  "subtitle": "Vierentwintig luchtige meerkeuzevragen voor iedereen",
+  "subtitle": "Vijftig luchtige meerkeuzevragen voor iedereen",
   "language": "nl",
   "defaultTimeLimit": 20,
   "questions": [
@@ -315,6 +315,344 @@
         { "id": "b", "text": "Zomer", "correct": false },
         { "id": "c", "text": "Lente", "correct": true },
         { "id": "d", "text": "De winter blijft", "correct": false }
+      ]
+    },
+    {
+      "id": "wereld-05",
+      "category": "Wereld",
+      "question": "In welke stad staat de Eiffeltoren?",
+      "timeLimit": 20,
+      "explanation": "De Eiffeltoren staat in Parijs. Hij werd gebouwd voor de wereldtentoonstelling van 1889.",
+      "answers": [
+        { "id": "a", "text": "Londen", "correct": false },
+        { "id": "b", "text": "Parijs", "correct": true },
+        { "id": "c", "text": "Rome", "correct": false },
+        { "id": "d", "text": "Berlijn", "correct": false }
+      ]
+    },
+    {
+      "id": "wereld-06",
+      "category": "Wereld",
+      "question": "Welk land heeft de vorm van een laars?",
+      "timeLimit": 20,
+      "explanation": "Italië lijkt op een laars, met de hak bij Sicilië. Daarom noemen mensen het land vaak zo.",
+      "answers": [
+        { "id": "a", "text": "Spanje", "correct": false },
+        { "id": "b", "text": "Griekenland", "correct": false },
+        { "id": "c", "text": "Italië", "correct": true },
+        { "id": "d", "text": "Portugal", "correct": false }
+      ]
+    },
+    {
+      "id": "wereld-07",
+      "category": "Wereld",
+      "question": "Wat is de hoogste berg ter wereld?",
+      "timeLimit": 20,
+      "explanation": "De Mount Everest is de hoogste berg ter wereld. Hij ligt in de Himalaya, op de grens van Nepal en China.",
+      "answers": [
+        { "id": "a", "text": "Mont Blanc", "correct": false },
+        { "id": "b", "text": "Kilimanjaro", "correct": false },
+        { "id": "c", "text": "Mount Everest", "correct": true },
+        { "id": "d", "text": "Mount Fuji", "correct": false }
+      ]
+    },
+    {
+      "id": "wereld-08",
+      "category": "Wereld",
+      "question": "In welk land liggen de piramides van Gizeh?",
+      "timeLimit": 20,
+      "explanation": "De piramides van Gizeh liggen in Egypte, vlak bij Caïro. Ze zijn duizenden jaren oud.",
+      "answers": [
+        { "id": "a", "text": "Marokko", "correct": false },
+        { "id": "b", "text": "Egypte", "correct": true },
+        { "id": "c", "text": "Griekenland", "correct": false },
+        { "id": "d", "text": "Turkije", "correct": false }
+      ]
+    },
+    {
+      "id": "wereld-09",
+      "category": "Wereld",
+      "question": "Welk continent is het grootste?",
+      "timeLimit": 20,
+      "explanation": "Azië is het grootste continent. Afrika komt daarna.",
+      "answers": [
+        { "id": "a", "text": "Afrika", "correct": false },
+        { "id": "b", "text": "Europa", "correct": false },
+        { "id": "c", "text": "Azië", "correct": true },
+        { "id": "d", "text": "Noord-Amerika", "correct": false }
+      ]
+    },
+    {
+      "id": "natuur-05",
+      "category": "Natuur",
+      "question": "Welk dier is het grootste landdier?",
+      "timeLimit": 20,
+      "explanation": "De Afrikaanse olifant is het grootste landdier. In het water is de blauwe vinvis nog groter.",
+      "answers": [
+        { "id": "a", "text": "Neushoorn", "correct": false },
+        { "id": "b", "text": "Afrikaanse olifant", "correct": true },
+        { "id": "c", "text": "Nijlpaard", "correct": false },
+        { "id": "d", "text": "Giraffe", "correct": false }
+      ]
+    },
+    {
+      "id": "natuur-06",
+      "category": "Natuur",
+      "question": "Welk dier maakt een web om insecten te vangen?",
+      "timeLimit": 20,
+      "explanation": "Een spin maakt een web. Daarmee vangt hij vliegjes en andere kleine insecten.",
+      "answers": [
+        { "id": "a", "text": "Bij", "correct": false },
+        { "id": "b", "text": "Spin", "correct": true },
+        { "id": "c", "text": "Vlinder", "correct": false },
+        { "id": "d", "text": "Mier", "correct": false }
+      ]
+    },
+    {
+      "id": "natuur-07",
+      "category": "Natuur",
+      "question": "Welk huisdier zegt meestal 'miauw'?",
+      "timeLimit": 20,
+      "explanation": "Een kat zegt miauw. Een hond blaft, en een koe loeit.",
+      "answers": [
+        { "id": "a", "text": "Hond", "correct": false },
+        { "id": "b", "text": "Kat", "correct": true },
+        { "id": "c", "text": "Koe", "correct": false },
+        { "id": "d", "text": "Paard", "correct": false }
+      ]
+    },
+    {
+      "id": "natuur-08",
+      "category": "Natuur",
+      "question": "Welk dier heeft een slurf?",
+      "timeLimit": 20,
+      "explanation": "Een olifant heeft een slurf. Daarmee kan hij drinken, ruiken en dingen oppakken.",
+      "answers": [
+        { "id": "a", "text": "Neushoorn", "correct": false },
+        { "id": "b", "text": "Olifant", "correct": true },
+        { "id": "c", "text": "Nijlpaard", "correct": false },
+        { "id": "d", "text": "Kameel", "correct": false }
+      ]
+    },
+    {
+      "id": "wetenschap-05",
+      "category": "Wetenschap",
+      "question": "Hoeveel planeten heeft ons zonnestelsel?",
+      "timeLimit": 20,
+      "explanation": "Ons zonnestelsel heeft acht planeten. Pluto telt sinds 2006 niet meer als planeet.",
+      "answers": [
+        { "id": "a", "text": "Zeven", "correct": false },
+        { "id": "b", "text": "Acht", "correct": true },
+        { "id": "c", "text": "Negen", "correct": false },
+        { "id": "d", "text": "Tien", "correct": false }
+      ]
+    },
+    {
+      "id": "wetenschap-06",
+      "category": "Wetenschap",
+      "question": "Welk gas hebben mensen nodig om te ademen?",
+      "timeLimit": 20,
+      "explanation": "Mensen hebben zuurstof nodig om te ademen. Stikstof zit ook in de lucht, maar daar adem je niet van.",
+      "answers": [
+        { "id": "a", "text": "Stikstof", "correct": false },
+        { "id": "b", "text": "Zuurstof", "correct": true },
+        { "id": "c", "text": "Helium", "correct": false },
+        { "id": "d", "text": "Koolstofdioxide", "correct": false }
+      ]
+    },
+    {
+      "id": "wetenschap-07",
+      "category": "Wetenschap",
+      "question": "Hoe heet de ster waar de aarde omheen draait?",
+      "timeLimit": 20,
+      "explanation": "De aarde draait om de zon. De maan draait weer om de aarde.",
+      "answers": [
+        { "id": "a", "text": "De maan", "correct": false },
+        { "id": "b", "text": "De zon", "correct": true },
+        { "id": "c", "text": "Mars", "correct": false },
+        { "id": "d", "text": "De Poolster", "correct": false }
+      ]
+    },
+    {
+      "id": "wetenschap-08",
+      "category": "Wetenschap",
+      "question": "Hoeveel dagen heeft een schrikkeljaar?",
+      "timeLimit": 20,
+      "explanation": "Een schrikkeljaar heeft 366 dagen. Februari heeft dan 29 dagen in plaats van 28.",
+      "answers": [
+        { "id": "a", "text": "364", "correct": false },
+        { "id": "b", "text": "365", "correct": false },
+        { "id": "c", "text": "366", "correct": true },
+        { "id": "d", "text": "367", "correct": false }
+      ]
+    },
+    {
+      "id": "eten-04",
+      "category": "Eten",
+      "question": "Welke groente laat je vaak huilen als je hem snijdt?",
+      "timeLimit": 20,
+      "explanation": "Een ui laat je vaak huilen. Bij het snijden komen er stoffen vrij die in je ogen prikken.",
+      "answers": [
+        { "id": "a", "text": "Wortel", "correct": false },
+        { "id": "b", "text": "Ui", "correct": true },
+        { "id": "c", "text": "Komkommer", "correct": false },
+        { "id": "d", "text": "Tomaat", "correct": false }
+      ]
+    },
+    {
+      "id": "eten-05",
+      "category": "Eten",
+      "question": "Van welke vrucht wordt wijn meestal gemaakt?",
+      "timeLimit": 20,
+      "explanation": "Wijn wordt meestal van druiven gemaakt. Appelsap is iets anders dan wijn.",
+      "answers": [
+        { "id": "a", "text": "Appels", "correct": false },
+        { "id": "b", "text": "Druiven", "correct": true },
+        { "id": "c", "text": "Peren", "correct": false },
+        { "id": "d", "text": "Kersen", "correct": false }
+      ]
+    },
+    {
+      "id": "eten-06",
+      "category": "Eten",
+      "question": "Welk Italiaans gerecht is rond, met saus en kaas?",
+      "timeLimit": 20,
+      "explanation": "Pizza is een rond Italiaans gerecht, vaak met tomatensaus en kaas. Pasta is meestal lang en sliertig.",
+      "answers": [
+        { "id": "a", "text": "Pasta", "correct": false },
+        { "id": "b", "text": "Pizza", "correct": true },
+        { "id": "c", "text": "Lasagne", "correct": false },
+        { "id": "d", "text": "Risotto", "correct": false }
+      ]
+    },
+    {
+      "id": "nederland-03",
+      "category": "Nederland",
+      "question": "Welke kleuren heeft de Nederlandse vlag, van boven naar beneden?",
+      "timeLimit": 20,
+      "explanation": "De Nederlandse vlag is rood, wit en blauw, van boven naar beneden.",
+      "answers": [
+        { "id": "a", "text": "Blauw, wit, rood", "correct": false },
+        { "id": "b", "text": "Rood, wit, blauw", "correct": true },
+        { "id": "c", "text": "Rood, blauw, wit", "correct": false },
+        { "id": "d", "text": "Oranje, wit, blauw", "correct": false }
+      ]
+    },
+    {
+      "id": "nederland-04",
+      "category": "Nederland",
+      "question": "Welke zee ligt tussen Nederland en Engeland?",
+      "timeLimit": 20,
+      "explanation": "De Noordzee ligt tussen Nederland en Engeland. De Oostzee ligt verder naar het oosten.",
+      "answers": [
+        { "id": "a", "text": "Oostzee", "correct": false },
+        { "id": "b", "text": "Middellandse Zee", "correct": false },
+        { "id": "c", "text": "Noordzee", "correct": true },
+        { "id": "d", "text": "Zwarte Zee", "correct": false }
+      ]
+    },
+    {
+      "id": "sport-03",
+      "category": "Sport",
+      "question": "In welke sport sla je een gele bal met een racket?",
+      "timeLimit": 20,
+      "explanation": "Bij tennis sla je een gele bal met een racket over het net.",
+      "answers": [
+        { "id": "a", "text": "Voetbal", "correct": false },
+        { "id": "b", "text": "Tennis", "correct": true },
+        { "id": "c", "text": "Hockey", "correct": false },
+        { "id": "d", "text": "Golf", "correct": false }
+      ]
+    },
+    {
+      "id": "sport-04",
+      "category": "Sport",
+      "question": "Welke sport speel je op ijs met een puck?",
+      "timeLimit": 20,
+      "explanation": "IJshockey speel je op ijs, met een puck. Bij hockey op het veld gebruik je een bal.",
+      "answers": [
+        { "id": "a", "text": "Voetbal", "correct": false },
+        { "id": "b", "text": "IJshockey", "correct": true },
+        { "id": "c", "text": "Basketbal", "correct": false },
+        { "id": "d", "text": "Honkbal", "correct": false }
+      ]
+    },
+    {
+      "id": "muziek-03",
+      "category": "Muziek",
+      "question": "Hoeveel snaren heeft een gewone gitaar meestal?",
+      "timeLimit": 20,
+      "explanation": "Een gewone gitaar heeft meestal zes snaren. Een basgitaar heeft er vaak vier.",
+      "answers": [
+        { "id": "a", "text": "Vier", "correct": false },
+        { "id": "b", "text": "Vijf", "correct": false },
+        { "id": "c", "text": "Zes", "correct": true },
+        { "id": "d", "text": "Acht", "correct": false }
+      ]
+    },
+    {
+      "id": "kunst-02",
+      "category": "Kunst",
+      "question": "Wie schilderde De Zonnebloemen?",
+      "timeLimit": 20,
+      "explanation": "Vincent van Gogh schilderde De Zonnebloemen. Hij was een Nederlandse schilder.",
+      "answers": [
+        { "id": "a", "text": "Rembrandt", "correct": false },
+        { "id": "b", "text": "Vincent van Gogh", "correct": true },
+        { "id": "c", "text": "Piet Mondriaan", "correct": false },
+        { "id": "d", "text": "Johannes Vermeer", "correct": false }
+      ]
+    },
+    {
+      "id": "algemeen-03",
+      "category": "Algemeen",
+      "question": "Hoeveel dagen heeft een week?",
+      "timeLimit": 20,
+      "explanation": "Een week heeft zeven dagen, van maandag tot en met zondag.",
+      "answers": [
+        { "id": "a", "text": "Vijf", "correct": false },
+        { "id": "b", "text": "Zes", "correct": false },
+        { "id": "c", "text": "Zeven", "correct": true },
+        { "id": "d", "text": "Acht", "correct": false }
+      ]
+    },
+    {
+      "id": "algemeen-04",
+      "category": "Algemeen",
+      "question": "Welke kleur krijg je als je blauw en geel mengt?",
+      "timeLimit": 20,
+      "explanation": "Blauw en geel samen geven groen. Rood en geel geven oranje.",
+      "answers": [
+        { "id": "a", "text": "Paars", "correct": false },
+        { "id": "b", "text": "Groen", "correct": true },
+        { "id": "c", "text": "Oranje", "correct": false },
+        { "id": "d", "text": "Bruin", "correct": false }
+      ]
+    },
+    {
+      "id": "lichaam-01",
+      "category": "Lichaam",
+      "question": "Welk orgaan pompt bloed door je lichaam?",
+      "timeLimit": 20,
+      "explanation": "Het hart pompt bloed door je lichaam. De longen zorgen vooral voor ademhalen.",
+      "answers": [
+        { "id": "a", "text": "Longen", "correct": false },
+        { "id": "b", "text": "Hart", "correct": true },
+        { "id": "c", "text": "Maag", "correct": false },
+        { "id": "d", "text": "Lever", "correct": false }
+      ]
+    },
+    {
+      "id": "film-01",
+      "category": "Film",
+      "question": "Hoe heet de bekendste muis van Disney?",
+      "timeLimit": 20,
+      "explanation": "Mickey Mouse is de bekendste muis van Disney. Hij heeft grote ronde oren.",
+      "answers": [
+        { "id": "a", "text": "Donald Duck", "correct": false },
+        { "id": "b", "text": "Mickey Mouse", "correct": true },
+        { "id": "c", "text": "Goofy", "correct": false },
+        { "id": "d", "text": "Pluto", "correct": false }
       ]
     }
   ]
