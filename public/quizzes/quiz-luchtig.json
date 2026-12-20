@@ -1,0 +1,321 @@
+{
+  "id": "luchtig",
+  "title": "Luchtige quiz",
+  "subtitle": "Vierentwintig luchtige meerkeuzevragen voor iedereen",
+  "language": "nl",
+  "defaultTimeLimit": 20,
+  "questions": [
+    {
+      "id": "wereld-01",
+      "category": "Wereld",
+      "question": "Welk land heeft de meeste tijdzones?",
+      "timeLimit": 20,
+      "explanation": "Frankrijk heeft de meeste tijdzones, dankzij de vele overzeese gebieden. Rusland volgt daarna.",
+      "answers": [
+        { "id": "a", "text": "Frankrijk", "correct": true },
+        { "id": "b", "text": "Verenigde Staten", "correct": false },
+        { "id": "c", "text": "China", "correct": false },
+        { "id": "d", "text": "Rusland", "correct": false }
+      ]
+    },
+    {
+      "id": "wereld-02",
+      "category": "Wereld",
+      "question": "Wat is de grootste oceaan ter wereld?",
+      "timeLimit": 20,
+      "explanation": "De Grote of Stille Oceaan is de grootste oceaan. Hij is groter dan alle continenten samen.",
+      "answers": [
+        { "id": "a", "text": "Atlantische Oceaan", "correct": false },
+        { "id": "b", "text": "Indische Oceaan", "correct": false },
+        { "id": "c", "text": "Grote Oceaan", "correct": true },
+        { "id": "d", "text": "Noordelijke IJszee", "correct": false }
+      ]
+    },
+    {
+      "id": "wereld-03",
+      "category": "Wereld",
+      "question": "Wat is de hoofdstad van Australië?",
+      "timeLimit": 20,
+      "explanation": "Canberra is de hoofdstad van Australië. Sydney en Melbourne zijn groter, maar geen hoofdstad.",
+      "answers": [
+        { "id": "a", "text": "Sydney", "correct": false },
+        { "id": "b", "text": "Melbourne", "correct": false },
+        { "id": "c", "text": "Canberra", "correct": true },
+        { "id": "d", "text": "Perth", "correct": false }
+      ]
+    },
+    {
+      "id": "wereld-04",
+      "category": "Wereld",
+      "question": "Welke rivier stroomt door Parijs?",
+      "timeLimit": 20,
+      "explanation": "De Seine stroomt dwars door Parijs. De Theems hoort bij Londen.",
+      "answers": [
+        { "id": "a", "text": "De Theems", "correct": false },
+        { "id": "b", "text": "De Seine", "correct": true },
+        { "id": "c", "text": "De Rijn", "correct": false },
+        { "id": "d", "text": "De Donau", "correct": false }
+      ]
+    },
+    {
+      "id": "natuur-01",
+      "category": "Natuur",
+      "question": "Welk dier heeft de langste nek?",
+      "timeLimit": 20,
+      "explanation": "De giraffe heeft de langste nek van alle dieren. Daarmee kan hij bij bladeren hoog in de bomen.",
+      "answers": [
+        { "id": "a", "text": "Olifant", "correct": false },
+        { "id": "b", "text": "Giraffe", "correct": true },
+        { "id": "c", "text": "Kameel", "correct": false },
+        { "id": "d", "text": "Struisvogel", "correct": false }
+      ]
+    },
+    {
+      "id": "natuur-02",
+      "category": "Natuur",
+      "question": "Wat is het snelste landdier?",
+      "timeLimit": 20,
+      "explanation": "De cheeta is het snelste landdier. In een sprint haalt hij meer dan 100 kilometer per uur.",
+      "answers": [
+        { "id": "a", "text": "Leeuw", "correct": false },
+        { "id": "b", "text": "Paard", "correct": false },
+        { "id": "c", "text": "Cheeta", "correct": true },
+        { "id": "d", "text": "Antilope", "correct": false }
+      ]
+    },
+    {
+      "id": "natuur-03",
+      "category": "Natuur",
+      "question": "Welk dier is het grootste zoogdier ter wereld?",
+      "timeLimit": 20,
+      "explanation": "De blauwe vinvis is het grootste zoogdier, en zelfs het grootste dier dat ooit heeft geleefd.",
+      "answers": [
+        { "id": "a", "text": "Afrikaanse olifant", "correct": false },
+        { "id": "b", "text": "Blauwe vinvis", "correct": true },
+        { "id": "c", "text": "Orka", "correct": false },
+        { "id": "d", "text": "Giraffe", "correct": false }
+      ]
+    },
+    {
+      "id": "natuur-04",
+      "category": "Natuur",
+      "question": "Welke vogel kan niet vliegen, maar wel heel hard rennen?",
+      "timeLimit": 20,
+      "explanation": "De struisvogel kan niet vliegen, maar rent wel harder dan de meeste andere vogels.",
+      "answers": [
+        { "id": "a", "text": "Pinguïn", "correct": false },
+        { "id": "b", "text": "Struisvogel", "correct": true },
+        { "id": "c", "text": "Kip", "correct": false },
+        { "id": "d", "text": "Eend", "correct": false }
+      ]
+    },
+    {
+      "id": "wetenschap-01",
+      "category": "Wetenschap",
+      "question": "Welke planeet staat het dichtst bij de zon?",
+      "timeLimit": 20,
+      "explanation": "Mercurius staat het dichtst bij de zon. Venus komt daarna.",
+      "answers": [
+        { "id": "a", "text": "Venus", "correct": false },
+        { "id": "b", "text": "Mercurius", "correct": true },
+        { "id": "c", "text": "Mars", "correct": false },
+        { "id": "d", "text": "Aarde", "correct": false }
+      ]
+    },
+    {
+      "id": "wetenschap-02",
+      "category": "Wetenschap",
+      "question": "Wat is de grootste planeet in ons zonnestelsel?",
+      "timeLimit": 20,
+      "explanation": "Jupiter is de grootste planeet. Saturnus is ook groot, maar kleiner dan Jupiter.",
+      "answers": [
+        { "id": "a", "text": "Saturnus", "correct": false },
+        { "id": "b", "text": "Jupiter", "correct": true },
+        { "id": "c", "text": "Neptunus", "correct": false },
+        { "id": "d", "text": "Uranus", "correct": false }
+      ]
+    },
+    {
+      "id": "wetenschap-03",
+      "category": "Wetenschap",
+      "question": "Hoeveel poten heeft een spin?",
+      "timeLimit": 20,
+      "explanation": "Een spin heeft acht poten. Insecten hebben er zes.",
+      "answers": [
+        { "id": "a", "text": "Zes", "correct": false },
+        { "id": "b", "text": "Acht", "correct": true },
+        { "id": "c", "text": "Tien", "correct": false },
+        { "id": "d", "text": "Vier", "correct": false }
+      ]
+    },
+    {
+      "id": "wetenschap-04",
+      "category": "Wetenschap",
+      "question": "Welke planeet noemen we de rode planeet?",
+      "timeLimit": 20,
+      "explanation": "Mars heet de rode planeet, door het roestkleurige stof op het oppervlak.",
+      "answers": [
+        { "id": "a", "text": "Venus", "correct": false },
+        { "id": "b", "text": "Jupiter", "correct": false },
+        { "id": "c", "text": "Mars", "correct": true },
+        { "id": "d", "text": "Mercurius", "correct": false }
+      ]
+    },
+    {
+      "id": "eten-01",
+      "category": "Eten",
+      "question": "Wat maken bijen vooral?",
+      "timeLimit": 20,
+      "explanation": "Bijen maken honing van nectar. Daarom zoemen ze van bloem naar bloem.",
+      "answers": [
+        { "id": "a", "text": "Melk", "correct": false },
+        { "id": "b", "text": "Honing", "correct": true },
+        { "id": "c", "text": "Stroop", "correct": false },
+        { "id": "d", "text": "Jam", "correct": false }
+      ]
+    },
+    {
+      "id": "eten-02",
+      "category": "Eten",
+      "question": "Welk fruit is meestal geel en krom?",
+      "timeLimit": 20,
+      "explanation": "Een banaan is geel en krom. Een citroen is geel, maar niet krom.",
+      "answers": [
+        { "id": "a", "text": "Appel", "correct": false },
+        { "id": "b", "text": "Banaan", "correct": true },
+        { "id": "c", "text": "Citroen", "correct": false },
+        { "id": "d", "text": "Peer", "correct": false }
+      ]
+    },
+    {
+      "id": "eten-03",
+      "category": "Eten",
+      "question": "Waarvan wordt kaas meestal gemaakt?",
+      "timeLimit": 20,
+      "explanation": "Kaas wordt meestal van melk gemaakt, vaak van koeien, geiten of schapen.",
+      "answers": [
+        { "id": "a", "text": "Melk", "correct": true },
+        { "id": "b", "text": "Eieren", "correct": false },
+        { "id": "c", "text": "Bloem", "correct": false },
+        { "id": "d", "text": "Honing", "correct": false }
+      ]
+    },
+    {
+      "id": "nederland-01",
+      "category": "Nederland",
+      "question": "Welk land staat bekend om tulpen en molens?",
+      "timeLimit": 20,
+      "explanation": "Nederland is wereldberoemd om tulpenvelden en windmolens.",
+      "answers": [
+        { "id": "a", "text": "België", "correct": false },
+        { "id": "b", "text": "Nederland", "correct": true },
+        { "id": "c", "text": "Denemarken", "correct": false },
+        { "id": "d", "text": "Duitsland", "correct": false }
+      ]
+    },
+    {
+      "id": "nederland-02",
+      "category": "Nederland",
+      "question": "Wat is de hoofdstad van Nederland?",
+      "timeLimit": 20,
+      "explanation": "Amsterdam is de hoofdstad. De regering zit in Den Haag, maar dat is niet de hoofdstad.",
+      "answers": [
+        { "id": "a", "text": "Rotterdam", "correct": false },
+        { "id": "b", "text": "Amsterdam", "correct": true },
+        { "id": "c", "text": "Den Haag", "correct": false },
+        { "id": "d", "text": "Utrecht", "correct": false }
+      ]
+    },
+    {
+      "id": "sport-01",
+      "category": "Sport",
+      "question": "Hoeveel ringen heeft het olympische logo?",
+      "timeLimit": 20,
+      "explanation": "Het olympische logo heeft vijf ringen, voor de vijf werelddelen die meedoen.",
+      "answers": [
+        { "id": "a", "text": "Vier", "correct": false },
+        { "id": "b", "text": "Vijf", "correct": true },
+        { "id": "c", "text": "Zes", "correct": false },
+        { "id": "d", "text": "Zeven", "correct": false }
+      ]
+    },
+    {
+      "id": "sport-02",
+      "category": "Sport",
+      "question": "Hoeveel spelers staan er bij voetbal per team op het veld, keeper meegerekend?",
+      "timeLimit": 20,
+      "explanation": "Elk team heeft elf spelers op het veld, inclusief de keeper.",
+      "answers": [
+        { "id": "a", "text": "Negen", "correct": false },
+        { "id": "b", "text": "Tien", "correct": false },
+        { "id": "c", "text": "Elf", "correct": true },
+        { "id": "d", "text": "Twaalf", "correct": false }
+      ]
+    },
+    {
+      "id": "muziek-01",
+      "category": "Muziek",
+      "question": "Wie was de drummer van The Beatles?",
+      "timeLimit": 20,
+      "explanation": "Ringo Starr was de drummer van The Beatles. Paul, John en George speelden vooral gitaar of bas.",
+      "answers": [
+        { "id": "a", "text": "Paul McCartney", "correct": false },
+        { "id": "b", "text": "John Lennon", "correct": false },
+        { "id": "c", "text": "Ringo Starr", "correct": true },
+        { "id": "d", "text": "George Harrison", "correct": false }
+      ]
+    },
+    {
+      "id": "muziek-02",
+      "category": "Muziek",
+      "question": "Welk instrument heeft zwarte en witte toetsen?",
+      "timeLimit": 20,
+      "explanation": "Een piano heeft zwarte en witte toetsen. Een gitaar heeft snaren, geen toetsen.",
+      "answers": [
+        { "id": "a", "text": "Gitaar", "correct": false },
+        { "id": "b", "text": "Piano", "correct": true },
+        { "id": "c", "text": "Viool", "correct": false },
+        { "id": "d", "text": "Trompet", "correct": false }
+      ]
+    },
+    {
+      "id": "kunst-01",
+      "category": "Kunst",
+      "question": "Wie schilderde de Mona Lisa?",
+      "timeLimit": 20,
+      "explanation": "Leonardo da Vinci schilderde de Mona Lisa. Het hangt in het Louvre in Parijs.",
+      "answers": [
+        { "id": "a", "text": "Vincent van Gogh", "correct": false },
+        { "id": "b", "text": "Leonardo da Vinci", "correct": true },
+        { "id": "c", "text": "Rembrandt", "correct": false },
+        { "id": "d", "text": "Pablo Picasso", "correct": false }
+      ]
+    },
+    {
+      "id": "algemeen-01",
+      "category": "Algemeen",
+      "question": "Hoeveel minuten zitten er in een uur?",
+      "timeLimit": 20,
+      "explanation": "Een uur heeft zestig minuten. Een halfuur heeft er dertig.",
+      "answers": [
+        { "id": "a", "text": "Dertig", "correct": false },
+        { "id": "b", "text": "Zestig", "correct": true },
+        { "id": "c", "text": "Negentig", "correct": false },
+        { "id": "d", "text": "Honderd", "correct": false }
+      ]
+    },
+    {
+      "id": "algemeen-02",
+      "category": "Algemeen",
+      "question": "Welk seizoen komt na de winter?",
+      "timeLimit": 20,
+      "explanation": "Na de winter komt de lente. Daarna volgen zomer en herfst.",
+      "answers": [
+        { "id": "a", "text": "Herfst", "correct": false },
+        { "id": "b", "text": "Zomer", "correct": false },
+        { "id": "c", "text": "Lente", "correct": true },
+        { "id": "d", "text": "De winter blijft", "correct": false }
+      ]
+    }
+  ]
+}
